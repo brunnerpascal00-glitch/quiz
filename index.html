@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wo steckt dein Doppeltes? | GetUScaled</title>
+  <meta name="description" content="Für 1:1-Coaches: 30 kurze Fragen, etwa 5 Minuten. Am Ende siehst du aus deinen eigenen Zahlen, wo bei dir der doppelte Monatsumsatz steckt.">
+  <meta name="robots" content="noindex">
+  <link rel="preload" href="fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="quiz.css?v=2">
+</head>
+<body data-webhook="https://translucent-hedgehog.pikapod.net/webhook/quiz-lead" data-cal="">
+  <header class="top">
+    <img class="top__logo" src="assets/getuscaled-logo.png" alt="GetUScaled" width="600" height="200">
+  </header>
+
+  <main>
+    <!-- Start -->
+    <section class="screen" id="s-start">
+      <p class="eyebrow">Für 1:1-Coaches</p>
+      <h1>In deinem Coaching steckt das Doppelte. <span class="accent">Ich zeig dir, wo.</span></h1>
+      <p class="lead">30 kurze Fragen, etwa 5 Minuten. Am Ende siehst du aus deinen eigenen Zahlen, wo bei dir der doppelte Monatsumsatz steckt, ohne eine Stunde mehr zu arbeiten.</p>
+      <form id="start-form" class="card" novalidate>
+        <label for="name">Wie heißt du?</label>
+        <input id="name" name="name" autocomplete="given-name" placeholder="Dein Vorname" maxlength="60" required>
+        <button class="btn" type="submit">Los geht's</button>
+        <p class="fine">Kein Konto, keine E-Mail nötig. Deinen Namen siehst nur du, bis du dir die Roadmap schicken lässt. Deine Antworten speichere ich ohne Namen, um das Quiz besser zu machen. <a href="datenschutz.html">Datenschutz</a></p>
+      </form>
+    </section>
+
+    <!-- Fragen -->
+    <section class="screen" id="s-quiz" hidden>
+      <div class="progress">
+        <div class="progress__meta"><span id="q-part"></span><span id="q-count"></span></div>
+        <div class="progress__track"><div class="progress__bar" id="q-bar"></div></div>
+      </div>
+      <h2 id="q-text" class="q"></h2>
+      <p id="q-hint" class="hint"></p>
+      <div id="q-opts" class="opts"></div>
+      <div class="q-nav">
+        <button type="button" class="btn btn--ghost" id="q-back">Zurück</button>
+        <button type="button" class="btn" id="q-next" hidden>Weiter</button>
+      </div>
+    </section>
+
+    <!-- Auswertung -->
+    <section class="screen" id="s-result" hidden>
+      <p class="eyebrow">Deine Auswertung</p>
+      <h1><span id="r-name"></span>, hier ist deine Auswertung.</h1>
+      <p class="lead">Alles hier rechnet nur mit deinen Antworten. Kein Durchschnitt, keine Schätzung von mir.</p>
+
+      <div class="card">
+        <h2>Wo das Doppelte steckt</h2>
+        <div id="r-calc"></div>
+      </div>
+
+      <div class="card" id="r-bremse-box">
+        <h2>Was dich am meisten bremst</h2>
+        <p id="r-bremse"></p>
+      </div>
+
+      <div class="card">
+        <h2>Deine Reihenfolge</h2>
+        <ol class="stages" id="r-stages">
+          <li><b>Fundament.</b> Ein Paket mit festem Preis, das du sicher verkaufst.<span class="here">Hier stehst du</span></li>
+          <li><b>Kunden über deine eigenen Inhalte.</b> Beiträge und Videos, die passende Menschen zu dir bringen.<span class="here">Hier stehst du</span></li>
+          <li><b>Werbung.</b> Erst wenn beides läuft, lohnt sich Geld für Anzeigen.<span class="here">Hier stehst du</span></li>
+        </ol>
+      </div>
+
+      <div class="card">
+        <h2>Deine ersten drei Schritte</h2>
+        <ol class="steps" id="r-steps"></ol>
+      </div>
+
+      <div class="card card--quiet">
+        <h2>Wie hilfreich war das für dich?</h2>
+        <div class="rating" id="rating" role="group" aria-label="Bewertung von 1 bis 5">
+          <button type="button" data-v="1" aria-pressed="false">1</button><button type="button" data-v="2" aria-pressed="false">2</button><button type="button" data-v="3" aria-pressed="false">3</button><button type="button" data-v="4" aria-pressed="false">4</button><button type="button" data-v="5" aria-pressed="false">5</button>
+        </div>
+        <div class="rating__labels"><span>gar nicht</span><span>sehr</span></div>
+        <p class="fine" id="rating-thanks" hidden>Danke dir.</p>
+      </div>
+
+      <div class="card card--blue">
+        <h2>Willst du die ganze Roadmap?</h2>
+        <p>Mit den Schritten für die nächsten 90 Tage, zugeschnitten auf deine Antworten. Kostenlos per E-Mail.</p>
+        <button class="btn btn--light" type="button" id="to-contact">Roadmap zuschicken</button>
+      </div>
+    </section>
+
+    <!-- Kontakt -->
+    <section class="screen" id="s-contact" hidden>
+      <p class="eyebrow">Fast geschafft</p>
+      <h1>Wohin soll die Roadmap, <span id="c-name"></span>?</h1>
+      <form id="contact-form" class="card" novalidate>
+        <label for="email">E-Mail</label>
+        <input id="email" name="email" type="email" autocomplete="email" required maxlength="200">
+        <label for="phone">Telefon <span class="opt-label">(freiwillig)</span></label>
+        <input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="40">
+        <label class="check"><input type="checkbox" name="call_ok"> <span>Ihr dürft mich anrufen, um die Roadmap mit mir durchzugehen.</span></label>
+        <div class="bonus">
+          <label for="instagram">Dein Instagram-Name <span class="opt-label">(freiwillig)</span></label>
+          <input id="instagram" name="instagram" autocomplete="off" placeholder="@deinname" maxlength="80">
+          <p class="fine">Dann schau ich mir dein Profil an und schick dir eine kurze Analyse per DM. Auch kostenlos.</p>
+        </div>
+        <p class="error" id="c-error" hidden></p>
+        <button class="btn" type="submit">Roadmap anfordern</button>
+        <p class="fine">Ich nutze deine Angaben, um dir die Roadmap zu schicken und, wenn du es oben erlaubst, dich anzurufen. Kein Newsletter ohne Frage. <a href="datenschutz.html">Datenschutz</a></p>
+      </form>
+    </section>
+
+    <!-- Danke -->
+    <section class="screen" id="s-thanks" hidden>
+      <p class="eyebrow">Erledigt</p>
+      <h1>Danke, <span id="t-name"></span>.</h1>
+      <p class="lead">Deine Roadmap ist auf dem Weg in dein Postfach. Schau auch im Spam-Ordner nach, falls sie nicht in ein paar Minuten da ist.</p>
+      <p class="lead" id="t-ig" hidden>Die Analyse deines Profils schick ich dir in den nächsten Tagen per DM.</p>
+      <div class="card card--blue" id="t-cal" hidden>
+        <h2>Lieber gleich gemeinsam durchgehen?</h2>
+        <p>Buch dir ein kostenloses Gespräch. Wir schauen auf deine Zahlen und den ersten Schritt.</p>
+        <a class="btn btn--light" href="#" target="_blank" rel="noopener">Gespräch buchen</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot"><span>© 2026 GetUScaled</span><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></footer>
+  <script src="quiz.js?v=3"></script>
+</body>
+</html>
