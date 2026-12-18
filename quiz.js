@@ -1,53 +1,114 @@
-// Quiz „Wo steckt dein Doppeltes?“ – eine Frage pro Bildschirm, Auswertung im Browser.
-// Daten: anonyme Ereignisse (events) ab dem Start, Kontakt erst auf der letzten Seite (leads).
-// Der Vorname bleibt im Browser, bis jemand die Roadmap anfordert.
+// Quiz „Reel vorbei. Und dann?“: 6 Stationen mit je 6 Hebeln, dazu 2 Fragen zur Passung. Eine Frage pro Bildschirm, Auswertung im Browser.
+// Antworten stehen immer von gut nach schlecht: 0 = sitzt (2 Punkte), 1 = halb (1 Punkt), 2 = fehlt (0 Punkte).
+// Lösungen: von Pascal gewählt, Stand in Angebot/Roadmap-Stationen.md.
+// Daten: anonyme Ereignisse (events) ab dem Start, Kontakt erst auf der Kontaktseite (leads). Der Vorname bleibt im Browser, bis jemand die Roadmap anfordert.
 
 const CFG = document.body.dataset;
 const SB = "https://ivqonxfwsbbyzfqwpgnx.supabase.co/rest/v1/";
 const KEY = "sb_publishable_jpH6xStrLJcEPN-DVhTSXA_oiQUPgwU";
 
-// [Teil, [[Frage, Antworten, max (1 = Einfachwahl, 0 = Freitext)]]]
-const PARTS = [
-  ["Du und dein Coaching", [
-    ["Was coachst du hauptsächlich?", "Life und Mindset · Beziehung und Familie · Karriere und Beruf · Ernährung und Fitness · Persönlichkeit und Kommunikation · Etwas anderes", 1],
-    ["Ist Coaching dein Hauptberuf?", "Ja, voll · Ja, mit Nebenjob · Nein, nebenberuflich", 1],
-    ["Mit wem arbeitest du vor allem?", "Privatpersonen, die selbst zahlen · Firmen · Beides etwa gleich", 1]]],
-  ["Deine Zahlen", [
-    ["Wie viele Einzelstunden gibst du in einer normalen Woche?", "0–5 · 6–10 · 11–15 · 16–20 · Über 20", 1],
-    ["Was kostet bei dir eine Stunde?", "Unter 70 € · 70–100 € · 100–140 € · 140–200 € · Über 200 €", 1],
-    ["Wie verkaufst du dein Coaching?", "Nur Einzelstunden · Karten (5er oder 10er) · Paket mit fester Laufzeit · Mehrere Angebote nebeneinander", 1],
-    ["Wie viel Umsatz machst du im Monat mit Coaching?", "Unter 3.000 € · 3.000–5.000 € · 5.000–7.000 € · 7.000–10.000 € · 10.000–15.000 € · Über 15.000 € · Möchte ich nicht sagen", 1],
-    ["Was zahlt ein Kunde dir im Schnitt insgesamt?", "Unter 300 € · 300–800 € · 800–1.500 € · 1.500–3.000 € · Über 3.000 € · Weiß ich nicht", 1],
-    ["Wie viele neue Kunden gewinnst du im Monat?", "0–1 · 2 · 3–4 · 5–7 · Mehr als 7", 1],
-    ["Wenn du vier Wochen nicht coachst: Wie viel deines Umsatzes bleibt?", "Nichts · Weniger als die Hälfte · Mehr als die Hälfte · Er läuft weiter", 1]]],
-  ["Wie Kunden zu dir kommen", [
-    ["Woher kommen die meisten deiner Kunden?", "Empfehlungen · Instagram · LinkedIn · Website oder Google · Werbung · Netzwerk und Veranstaltungen · Weiß ich nicht", 1],
-    ["Wie viele Erstgespräche führst du im Monat?", "0–2 · 3–5 · 6–10 · Mehr als 10", 1],
-    ["Von 10 Erstgesprächen: Wie viele kaufen?", "0–1 · 2–3 · 4–5 · 6 oder mehr · Weiß ich nicht", 1],
-    ["Wie läuft dein Erstgespräch?", "Kostenlos, 45 Minuten oder länger · Kostenlos, bis 20 Minuten · Bezahlt · Kein Gespräch, Kunden buchen direkt", 1],
-    ["Wann erfährt ein Interessent deinen Preis?", "Steht öffentlich (Profil oder Website) · Auf Nachfrage per Nachricht · Erst im Gespräch · Erst danach schriftlich · Gar nicht so klar", 1],
-    ["Jemand sagt „Ich überlege es mir.“ Was passiert dann?", "Ich fasse nach festem Plan nach · Ich frage einmal nach · Meist höre ich nichts mehr · Ich biete Rabatt oder Raten an", 1],
-    ["Bringen deine Beiträge Anfragen?", "Ich poste nicht · Nie · Selten · Regelmäßig · Daher kommen die meisten Kunden", 1],
-    ["Wohin führt der Link in deinem Profil?", "Direkt in den Kalender · Zu einem Kontaktformular · Auf meine Website · Kein Link, Leute schreiben mir · Weiß ich nicht", 1],
-    ["Hast du schon Werbung geschaltet?", "Nie · Probiert, Geld verloren · Läuft und bringt Kunden", 1]]],
-  ["Wo es hakt und wo du hinwillst", [
-    ["Was bremst dich gerade am meisten?", "Zu wenig Anfragen · Falsche Leute im Gespräch · Erstgespräche werden selten zu Kunden · Zu wenig pro Kunde · Kein klares Paket · Alles hängt an meiner Zeit · Keine Zeit fürs Marketing · Weiß nicht, was ich posten soll · Technik überfordert mich · Höhere Preise fühlen sich komisch an · Umsatz schwankt stark", 3],
-    ["Was hast du schon versucht?", "Kurs oder Mentoring gekauft · Agentur beauftragt · Werbung · Mehr gepostet · Preis erhöht · Noch nichts", 6],
-    ["Was hast du in den letzten 12 Monaten für dein Wachstum bezahlt (Kurs, Mentor, Agentur, Werbung)?", "Nichts · Unter 1.000 € · 1.000–3.000 € · 3.000–10.000 € · Über 10.000 €", 1],
-    ["Was wäre in 12 Monaten ein Erfolg für dich?", "Doppelter Umsatz · Gleicher Umsatz mit weniger Stunden · Volle Warteliste · Ein eigenes Programm · Endlich planbar", 1],
-    ["Wie viele Stunden pro Woche könntest du ins Wachstum stecken?", "Unter 2 · 2–4 · 4–8 · Mehr als 8", 1],
-    ["Was würde dich zögern lassen, ein Gespräch mit mir zu buchen?", "Zeit · Geld · Schlechte Erfahrung mit Marketing · Will nicht verkäuferisch wirken · Brauche erst Beweise · Partner oder Familie redet mit · Nichts", 2],
-    ["Wenn es einen klaren Plan gäbe: Wann würdest du starten?", "Sofort · In 1–3 Monaten · Irgendwann · Will mich nur informieren", 1]]],
-  ["Und zu mir", [
-    ["Wie bist du auf dieses Quiz gekommen?", "Reel auf Instagram · Video auf YouTube · Anzeige · Nachricht von mir · Jemand hat es mir empfohlen · Etwas anderes", 1],
-    ["Kanntest du mich vorher schon?", "Nein, zum ersten Mal · Ein paar Beiträge gesehen · Folge dir schon länger · Habe schon YouTube-Videos geschaut", 1],
-    ["Was hat dich dazu gebracht, mitzumachen?", "Der Satz mit dem Doppelten · Ich wollte meine Zahlen mal sehen · Ein Video oder Beitrag von dir · Die Empfehlung · Einfach neugierig · Etwas anderes", 1],
-    ["Was nervt dich gerade am meisten, und was würdest du mich fragen?", "", 0]]]
+const L = (name, q, a, befund, tun) => ({ name, q, a, befund, tun });
+
+const STATIONS = [
+  { name: "Positionierung",
+    idee: "Markt → Nische → Subnische → ein Mensch mit einem Problem.",
+    vorher: "Ich helfe Menschen, ihr Potenzial zu entfalten.",
+    nachher: "Geh zu Jan, wenn du nach 40 wieder in deine Hosen von früher passen willst.",
+    sitzt: "dir jemand schreibt: „Das bin genau ich.“",
+    vorlage: ["ICP-Blatt", "Mein Kunde heißt:\nEr ist gerade hier:\nSein Problem in seinen Worten:\nEin Dienstag heute:\nEin Dienstag nach meinem Coaching:\nAlle in meinem Markt sagen:\nIch halte das für falsch, weil:\nIn ___ Wochen von ___ zu ___."],
+    levers: [
+      L("Wer", "Wem hilfst du?", ["Einer klaren Person in einer klaren Lage", "Einer Berufsgruppe oder Altersgruppe", "Eigentlich jedem, der sich verändern will"], "Solange alle gemeint sind, fühlt sich keiner gemeint.", ["Stell dir zwei echte Kunden nebeneinander: Wem hilfst du lieber? Mach das fünfmal.", "Schreib deine drei liebsten Kunden auf. Was haben sie gemeinsam?", "Frag dich, wer du selbst warst, bevor du dieses Problem gelöst hast."]),
+      L("Problem", "Weißt du, mit welchem Satz Kunden zu dir kommen?", ["Ja, wörtlich", "Ungefähr", "Jeder kommt mit etwas anderem"], "Du beschreibst das Problem in deiner Fachsprache. Dein Kunde sucht es in seiner.", ["Sammle fünf Sätze wörtlich aus DMs, Gesprächen und Kommentaren.", "Ruf deine letzten fünf Kunden an und frag: Warum bist du damals gekommen?", "Lies die Kommentare unter Reels von Coaches in deiner Nische."]),
+      L("Ergebnis", "Kannst du sagen, was dein Kunde nach der Zusammenarbeit hat?", ["Ja, in einem Satz und sichtbar", "So etwas wie mehr Klarheit oder Leichtigkeit", "Das ist bei jedem anders"], "„Mehr Klarheit“ kann sich keiner vorstellen, also will es keiner dringend haben.", ["Beschreib einen Dienstag vor dem Coaching und einen Dienstag danach.", "Such eine Zahl: Geld, Kilo, Stunden, Termine.", "Lass Kunden in ihren Worten sagen, was sich verändert hat.", "Füll aus: In ___ Wochen von ___ zu ___."]),
+      L("Unterschied", "Könnte ein Konkurrent deine Bio eins zu eins übernehmen?", ["Nein", "Zum Teil", "Ja, ohne ein Wort zu ändern"], "Du bist austauschbar. Dann entscheidet der Preis oder die Reichweite.", ["Such deine Gegenthese: Was sagen alle in deinem Markt, und was hältst du daran für falsch?", "Bau einen Signature-Satz, den du in jedem Reel sagst.", "Entwickle ein Format, das man nur von dir kennt."]),
+      L("Bekannt für", "Jemand empfiehlt dich weiter. Was sagt er?", ["„Geh zu dir, wenn du genau dieses Problem hast“", "„Die Person ist richtig gut“", "Ich weiß es nicht"], "„Der ist gut“ trägt keine Empfehlung weiter. Man muss wissen, wofür.", ["Besetz ein Wort: ein eigener Begriff für das Problem oder für deine Lösung.", "Trimm Namensfeld, Bio und angepinnte Reels auf dieselbe eine Sache."]),
+      L("Wiederholung", "Wie viele deiner letzten 9 Reels behandeln dasselbe Problem?", ["7 bis 9", "4 bis 6", "0 bis 3"], "Du springst. Jedes Reel fängt bei null an, und es bleibt nichts von dir hängen.", ["Nimm ein Problem und erzähl es über drei feste Formatsäulen.", "Plan die Woche in Top, Middle und Bottom: Reichweite, Vertrauen, Anfrage."])
+    ] },
+  { name: "Angebot",
+    idee: "Die Wertgleichung nach Alex Hormozi: Wert steigt mit Traumergebnis und Glaubwürdigkeit und sinkt mit Wartezeit und Aufwand.",
+    vorher: "1:1 Coaching, 10 Sessions à 60 Minuten.",
+    nachher: "Die 8-Wochen-Hose: in drei Etappen zurück in Größe 32, die erste merkst du in Woche 1.",
+    sitzt: "Leute nach dem Start fragen und nicht mehr nach der Zahl der Calls.",
+    vorlage: ["Angebots-Vorlage", "Name (nach dem Ergebnis):\nFür wen:\nDamit gibt er bei Freunden an:\nDas ist er endlich los:\nEtappe 1, in Woche 1:\nEtappe 2:\nEtappe 3:\nDas nehme ich ihm ab:\nStufe kostenlos / Einstieg / Hauptprogramm / danach:"],
+    levers: [
+      L("Traumergebnis", "Verspricht dein Angebot etwas, das man unbedingt haben will?", ["Ja, Leute fragen aktiv danach", "Es ist gut, aber nicht dringend", "Es verspricht vor allem meine Zeit"], "Dein Kunde sieht, was er bezahlt, aber nicht, was er bekommt.", ["Fang am Ende an: Womit würde dein Kunde nachher bei Freunden angeben?", "Mach es greifbar mit Zahl plus Zeitraum.", "Oder dreh es um: Was ist er endlich los?"]),
+      L("Glaubwürdigkeit", "Glaubt ein Interessent, dass es bei ihm klappt?", ["Ja, das ist selten ein Thema", "Er zweifelt oft", "Ich habe nichts, womit ich es zeige"], "Das Ergebnis kann noch so gut sein: Wer nicht glaubt, dass er es schafft, kauft nicht.", ["Mach den Weg in drei bis fünf benannten Etappen sichtbar.", "Zeig Kunden, die vorher genau wie er waren.", "Dreh das Risiko mit einer Garantie um. Aber nur mit Bedingungen, die du halten kannst, und ohne Heil- oder Einkommensversprechen."]),
+      L("Zeit", "Wann merkt dein Kunde zum ersten Mal, dass es funktioniert?", ["In der ersten Woche", "Nach einigen Wochen", "Nach Monaten oder ganz am Ende"], "Je länger er auf den ersten Beweis wartet, desto weniger ist ihm das Angebot heute wert.", ["Bau einen Sieg in Woche 1 ein.", "Leg Meilensteine fest: Was hat er bis wann in der Hand?", "Prüf, ob sechs intensive Wochen besser sind als sechs Monate."]),
+      L("Aufwand", "Wie viel muss dein Kunde alleine schaffen?", ["Wenig, ich habe ihm alles vorbereitet", "Einiges", "Fast alles"], "Er kauft sich Arbeit. Das fühlt sich teurer an als der Preis.", ["Gib ihm Vorlagen, damit er nie vor einem leeren Blatt sitzt.", "Nimm ihm die lästigsten Schritte ab.", "Nimm wiederkehrende Erklärungen einmal als Video auf. Vorsicht: Ein Programm mit Videos kann unter das Fernunterrichtsschutzgesetz fallen, lass das vorher rechtlich prüfen.", "Gib ihm einen KI-Helfer, der die Aufgaben mit ihm macht."]),
+      L("Name und Paket", "Wie heißt dein Angebot?", ["Der Name sagt, was am Ende steht", "Es hat einen Namen, der wenig sagt", "1:1 Coaching oder x Sessions"], "Es klingt wie bei allen, also wird es mit allen verglichen.", ["Benenne es nach dem Ergebnis.", "Stapel Bausteine: Jedes Hindernis deines Kunden bekommt einen eigenen benannten Teil.", "Nimm die Calls aus dem Titel. Sie sind nur das Liefermittel."]),
+      L("Angebotsleiter", "Was passiert mit jemandem, der für dein Hauptprogramm noch nicht bereit ist?", ["Es gibt eine Stufe davor und eine danach", "Er bekommt etwas Kostenloses, mehr nicht", "Er ist weg"], "Du hast nur eine Tür. Wer heute nicht durchpasst, geht zu jemand anderem.", ["Bau drei Stufen: kostenlos, kleiner Einstieg, Hauptprogramm.", "Gib ihm nach dem Programm eine Fortsetzung, zum Beispiel monatliche Betreuung."])
+    ] },
+  { name: "Reels",
+    idee: "Top holt Reichweite, Middle baut Vertrauen, Bottom bringt die Anfrage. Pro Reel genau eine Aufforderung.",
+    vorher: "Hey, heute gebe ich dir drei Tipps für mehr Energie im Alltag.",
+    nachher: "„Ich trainiere viermal die Woche und der Bauch bleibt.“ Diesen Satz höre ich jede Woche. Am Ende zeige ich dir, woran es bei den meisten liegt.",
+    sitzt: "Profilbesuche und Kommentare von Wunschkunden steigen, auch wenn die Aufrufe gleich bleiben.",
+    vorlage: ["Reel-Gerüst", "1. Hook: ein Originalsatz meines Kunden\n2. Offene Schleife: Am Ende zeige ich dir ...\n3. Ein echter Fall oder Moment\n4. Die eine Erkenntnis\n5. Schleife auflösen\n6. Genau eine Aufforderung:\n   Top: Folgen\n   Middle: Kommentier ___\n   Bottom: Test in der Bio"],
+    levers: [
+      L("Hook", "Was passiert in den ersten 3 Sekunden deiner Reels?", ["Die meisten bleiben hängen", "Mal so, mal so", "Die meisten wischen weiter"], "Ist deine Positionierung klar und trotzdem wischen alle, liegt es am Einstieg.", ["Starte mit dem Problem, in den Worten deines Kunden.", "Starte mit einer bekannten Person oder Marke und dreh auf dein Thema (Autoritätsklau).", "Starte mit deiner Gegenthese.", "Nimm eine Hook-Liste und teste ein Video mit drei Einstiegen."]),
+      L("Watchtime", "Schauen die Leute deine Reels zu Ende?", ["Viele", "Etwa bis zur Mitte", "Kaum jemand, oder ich weiß es nicht"], "Sie haben keinen Grund zu bleiben, weil die Antwort schon da ist oder nie versprochen wurde.", ["Öffne am Anfang eine Schleife, die du erst am Schluss schließt.", "Pausen raus, Captions rein, Bilder passend zu dem, was du sagst.", "Erzähl an einem Beispiel, statt Theorie zu erklären."]),
+      L("Themen", "Weißt du, worüber du nächste Woche drehst?", ["Ja, die Liste ist voll", "Grob", "Ich setze mich hin und überlege"], "Du brauchst vor jedem Dreh eine neue Idee. Deshalb kostet es Kraft und wird beliebig.", ["Mach aus jeder Frage, die dir ein Kunde je gestellt hat, ein Reel.", "Such Reels deiner Nische, die weit über dem Schnitt liefen, und übernimm den Aufbau.", "Erzähl dasselbe Thema dreimal: als Talking, als Autoritätsklau, als Story.", "Lass dir von einer KI aus deinem ICP-Blatt 30 Themen machen."]),
+      L("Vertrauen", "Halten dich Zuschauer für jemanden, den man bucht?", ["Ja, das höre ich", "Sie finden den Content gut, mehr nicht", "Eher nicht"], "Unterhaltung bringt Aufrufe. Gebucht wird, wem man die Lösung zutraut.", ["Zeig deine Arbeit: Lös vor der Kamera einen echten Fall.", "Erzähl deine Story: woher du kommst und was schiefging.", "Erzähl Kundenfälle: vorher, was ihr gemacht habt, nachher.", "Hab eine klare Meinung: Was würdest du nie machen, wen nimmst du nicht?"]),
+      L("Aufforderung", "Was soll jemand nach deinem Reel tun?", ["Genau eine Sache, passend zum Video", "Mal dies, mal das, oft mehreres", "Ich sage nichts"], "Reel vorbei. Und dann? Ohne nächsten Schritt endet das Interesse mit dem Video.", ["Top-Reel: Folgen.", "Middle-Reel: Kommentar-Wort, und du schickst per DM etwas, das genau passt.", "Bottom-Reel alle ein bis zwei Wochen: offen über dein Angebot, mit Verweis auf den Link in der Bio.", "Am selben Tag in der Story: die direkte Einladung."]),
+      L("Produktion", "Wie lange brauchst du für ein fertiges Reel?", ["Unter einer Stunde", "Ein bis drei Stunden", "Länger, deshalb poste ich unregelmäßig"], "Ein Ablauf, der zu viel kostet, hält keine drei Monate.", ["Mach einen Batch-Tag, an dem du die ganze Woche drehst.", "Gib Takes, Pausen und Captions an einen KI-Schnitt ab."])
+    ] },
+  { name: "Profil",
+    idee: "Fünf Sekunden auf deinem Profil müssen reichen: Wer bist du, wobei hilfst du, was tue ich jetzt?",
+    vorher: "Lisa ✨\nMama | Coach | Kaffeeliebhaberin | Lebe deinen Traum",
+    nachher: "Lisa | Abnehmen ohne Diät\nDu isst wenig und nimmst nicht ab?\nIch zeige dir, woran es liegt.\n↓ 3-Minuten-Test",
+    sitzt: "ein Fremder nach fünf Sekunden richtig sagt, wobei du hilfst.",
+    vorlage: ["Bio-Vorlage", "Namensfeld: Vorname | Thema\nZeile 1: [Problem deines Kunden]?\nZeile 2: Ich [was du machst].\nZeile 3: ↓ [ein nächster Schritt]\n\nHighlights: Start hier · So läuft's · Ergebnisse · Fragen"],
+    levers: [
+      L("Name", "Was steht in deinem Namensfeld?", ["Mein Name und mein Thema", "Mein Name und „Coach“", "Nur mein Name, Emojis oder etwas Kreatives"], "Das Namensfeld ist durchsuchbar und wird zuerst gelesen. Du verschenkst es.", ["Schreib Name + Thema, zum Beispiel „Lisa | Abnehmen ohne Diät“.", "Räum den Nutzernamen auf: keine Zahlen, keine Zusätze.", "Hast du ein eigenes Wort für deine Sache, gehört es hierher."]),
+      L("Profilbild", "Erkennt man dich auf deinem Profilbild?", ["Ja, Gesicht nah und klar", "So halb", "Nein, oder es ist ein Logo"], "Menschen buchen Menschen. In der Größe eines Daumennagels muss dein Gesicht funktionieren.", ["Kopf und Schultern, Blick in die Kamera.", "Stell dich vor deine Markenfarbe.", "Oder zeig dich in Aktion, beim Sprechen oder Coachen."]),
+      L("Bio", "Was steht in deiner Bio?", ["Problem, Lösung und nächster Schritt", "Was ich mache", "Wer ich bin oder ein Motto"], "Deine Bio handelt von dir. Dein Kunde sucht darin sich selbst.", ["Zeile 1 sein Problem, Zeile 2 was du machst, Zeile 3 der nächste Schritt.", "Nimm einen Beweis rein: Kunden, Jahre oder ein Ergebnis, das stimmt.", "Bau sie aus der Vorlage unten."]),
+      L("Highlights", "Was findet man in deinen Highlights?", ["Wer ich bin, wie es läuft, Ergebnisse, Fragen", "Ein paar geschäftliche, ohne Plan", "Nichts oder Privates"], "Wer dich prüfen will, geht in die Highlights und findet nichts, was ihn überzeugt.", ["Start hier: wer du bist und wem du hilfst.", "So läuft's: deine Methode in Etappen.", "Ergebnisse: Kundenstimmen, Chats, Vorher-Nachher.", "Fragen: Preis, Zeit und für wen es nichts ist."]),
+      L("Angepinnt", "Was ist oben in deinem Profil angepinnt?", ["Meine Story und ein Kundenergebnis", "Meine Videos mit den meisten Aufrufen", "Nichts oder Zufälliges"], "Die drei besten Plätze deines Profils arbeiten nicht für dich.", ["Pinne deine Story an: wer du bist und warum du das machst.", "Pinne ein Kundenergebnis an: ein Fall mit Vorher und Nachher."]),
+      L("Link", "Wohin führt dein Profil-Link?", ["Ein Link, passend zu meiner Lage", "In den Kalender oder auf meine Website", "Linksammlung oder gar kein Link"], "Entweder verlangt dein Link zu viel, oder er lässt den Besucher selbst suchen.", ["Kommen noch kaum Anfragen: ein Test oder Lead-Magnet.", "Ist dein Angebot erklärungsbedürftig und du redest gut: Profil-Funnel mit einem YouTube-Video.", "Verkauft sich dein Angebot schon und du hast Reichweite: ein Webinar.", "In jedem Fall: genau ein Link."])
+    ] },
+  { name: "Nächster Schritt",
+    idee: "Klick → etwas Wertvolles → Kontakt → Gespräch, aber nur für die, die passen.",
+    vorher: "Link → Website → „Buche jetzt dein kostenloses Erstgespräch“",
+    nachher: "Link → 3-Minuten-Test → Ergebnis → E-Mail → Video von dir → Kalender, falls es passt",
+    sitzt: "in deinem Kalender fast nur noch Leute stehen, die kaufen könnten, und sie auch erscheinen.",
+    vorlage: ["Seiten-Vorlage", "Ohne Scrollen:\n  [Problem]?\n  In [Zeit] weißt du [Ergebnis].\n  [Ein Button]\nDarunter:\n  2-Minuten-Video von dir: für wen das ist\n  Zwei Kundenstimmen\n  Derselbe Button"],
+    levers: [
+      L("Gratisangebot", "Was bekommt jemand, der interessiert ist, aber noch nicht buchen will?", ["Etwas, das sofort bei seinem Problem hilft", "Ein E-Book oder Guide, den wenige holen", "Nichts"], "Zwischen „interessant“ und „ich buche ein Gespräch“ liegt bei dir keine Stufe.", ["Bau ein Quiz mit persönlicher Roadmap, so wie dieses hier.", "Oder ein kurzes Video-Training: 15 Minuten, ein Problem, eine Lösung.", "Oder einen KI-Helfer, der sein Problem direkt mit ihm durcharbeitet."]),
+      L("Kontaktdaten", "Wie viele lassen ihre Daten da?", ["Viele von denen, die klicken", "Einzelne", "Niemand, oder ich frage gar nicht"], "Du verlangst etwas, bevor er etwas bekommen hat, oder du fragst gar nicht.", ["Gib zuerst Wert, frag die E-Mail erst für die volle Auswertung.", "Liefer per DM aus: Kommentar-Wort, und es kommt als Nachricht.", "Leg für mehr Daten etwas drauf, zum Beispiel eine persönliche Analyse."]),
+      L("Landingpage", "Was sieht man auf deiner Seite, ohne zu scrollen?", ["Sein Problem, was er bekommt, einen Button", "Vor allem mich und meine Geschichte", "Ich habe keine Seite oder sehr viel Text"], "Er muss suchen, ob er richtig ist. Die meisten suchen nicht.", ["Ohne Scrollen: Problem, Versprechen, ein Knopf.", "Setz ein Video nach oben, in dem du in zwei Minuten sagst, für wen das ist.", "Stell Beweise direkt unter den Knopf.", "Bau sie aus der Vorlage unten."]),
+      L("Übergang", "Jemand hat sich eingetragen. Was passiert dann?", ["Er sieht ein Video oder hört direkt von mir", "Er bekommt eine automatische Mail", "Nichts"], "Im Moment des größten Interesses lässt du ihn allein.", ["Passt er und will sofort: Video auf der Danke-Seite, darunter der Kalender.", "Passt er und zögert: innerhalb von 24 Stunden persönlich melden, mit Bezug auf seine Antworten.", "Passt er noch nicht: eine Mailstrecke mit Mehrwert, ohne Kalender. Werbemails nur mit Einwilligung."]),
+      L("Qualifizierung", "Wer landet in deinem Erstgespräch?", ["Fast nur Leute, die kaufen könnten", "Gemischt", "Viele, die nie kaufen könnten"], "Du filterst erst im Gespräch, also mit deiner teuersten Zeit.", ["Zeig den Termin-Knopf nur Leuten, deren Antworten passen.", "Nenn vorher einen Preis oder Preisrahmen.", "Klär zwei, drei Fragen per DM, bevor du den Link schickst."]),
+      L("No-Shows", "Wie viele gebuchte Gespräche finden statt?", ["Fast alle", "Etwa drei von vier", "Weniger, oder ich habe noch keine"], "Zwischen Buchung und Termin kühlt er ab. Er kennt dich noch nicht.", ["Schick direkt nach der Buchung eine kurze Sprach- oder Videonachricht.", "Erinnere 24 Stunden und eine Stunde vorher.", "Gib ihm vorab ein Video oder eine kleine Aufgabe."])
+    ] },
+  { name: "Nachfassen",
+    idee: "Die meisten Anfragen gehen nicht verloren, weil jemand Nein sagt, sondern weil keiner noch einmal schreibt.",
+    vorher: "Hey! Ich helfe Coaches wie dir, mehr Kunden zu gewinnen. Hast du Lust auf ein Gespräch?",
+    nachher: "Hey Tom, du hast unter dem Reel geschrieben, dass du abends nie zum Training kommst. Liegt das eher am Job oder an der Energie?",
+    sitzt: "du jeden Morgen weißt, wem du heute schreibst, und es auch tust.",
+    vorlage: ["Nachrichten-Vorlagen", "Erste DM:\n  Hey ___, du hast [Anlass]. [Eine echte Frage dazu]?\nNach 2 Tagen:\n  Mir ist zu deiner Sache noch [nützlicher Hinweis] eingefallen.\nNach 7 Tagen:\n  Ist das Thema bei dir gerade noch aktuell, ja oder nein?\nNach „Ich überlege“:\n  Woran genau würdest du die Entscheidung festmachen?\nNach einem Nein:\n  Alles gut. Kennst du jemanden, für den das gerade passt?"],
+    levers: [
+      L("Erste Nachricht", "Jemand Passendes folgt dir neu oder kommentiert. Was machst du?", ["Ich schreibe mit einer echten Frage", "Ich pitche oder schicke meinen Link", "Nichts"], "Entweder erfährt er nie, dass du ihn gesehen hast, oder er bekommt ein Angebot, bevor er dich kennt.", ["Stell eine kurze Frage zu dem, was er gemacht oder geschrieben hat, ohne Angebot.", "Gib zuerst etwas: einen Tipp zu seiner Situation.", "Schick 30 Sekunden Sprachnachricht mit seinem Namen.", "Nimm die Vorlagen unten als Start."]),
+      L("Funkstille", "Er hat gelesen und antwortet nicht. Was passiert?", ["Ich fasse mit neuem Anlass nach", "Ich frage einmal „Hast du es gesehen?“", "Nichts"], "Keine Antwort heißt meistens „gerade nicht“, und du behandelst es wie ein Nein.", ["Fass zweimal nach: nach 2 und nach 7 Tagen, dann ist Ruhe.", "Schick etwas Nützliches, das genau zu ihm passt.", "Stell eine Ja-Nein-Frage, die man in zwei Sekunden beantwortet."]),
+      L("Ohne Termin", "Jemand hat dein Gratisangebot geholt, aber nicht gebucht. Und dann?", ["Ich melde mich mit Bezug auf ihn", "Er bekommt allgemeine Mails", "Nichts"], "Er hat die Hand gehoben. Wärmer wird ein Kontakt selten.", ["Schreib mit Bezug auf seine Antworten: „Bei dir war das Profil offen, hast du schon etwas geändert?“", "Ruf kurz an, aber nur, wenn er es vorher erlaubt hat.", "Später, mit Budget und Einwilligung: Anzeigen nur an Leute, die schon auf deiner Seite waren."]),
+      L("Ich überlege", "Am Ende des Gesprächs kommt „Ich überlege es mir“. Was tust du?", ["Wir setzen sofort einen Termin für die Entscheidung", "Ich sage „Melde dich einfach“", "Ich gebe Rabatt oder höre nie wieder etwas"], "Ohne Datum wird aus „Ich überlege“ ein stilles Nein.", ["Vereinbart noch im Gespräch Tag und Uhrzeit für die Entscheidung.", "Hol den Einwand heraus: Woran genau würdest du es festmachen?", "Zeig ihm einen Kunden, der genau dasselbe Bedenken hatte."]),
+      L("Absage", "Was machst du mit einem Nein?", ["Grund notieren und nach einer Empfehlung fragen", "Ich bedanke mich", "Nichts"], "Ein Nein enthält dein nächstes Reel und oft deinen nächsten Kunden. Beides bleibt liegen.", ["Schreib jeden Grund in eine Liste. Daraus werden Reels und Änderungen am Angebot.", "Frag: Kennst du jemanden, für den das gerade passt?"]),
+      L("System", "Woher weißt du, wem du heute schreiben musst?", ["Ein System sagt es mir", "Eine Liste, wenn ich daran denke", "Aus dem Kopf und meinen DMs"], "Es hängt an deinem Gedächtnis, also fällt es in vollen Wochen aus.", ["Leg jeden Tag 15 Minuten fest, in denen du nur nachfasst. Damit fängst du an.", "Lass dich morgens aufs Handy erinnern, wem du heute schreibst.", "Ab etwa 20 offenen Kontakten: ein CRM, in das Test und Kalender automatisch laufen."])
+    ] }
 ];
-const Q = PARTS.flatMap(([part, qs], p) => qs.map(([text, opts, max]) => ({ part, p, text, opts: opts ? opts.split(" · ") : [], max })));
+
+const FIT = [
+  { name: "Zum Schluss", q: "Wie oft wurde dein Coaching als Paket oder Programm schon gekauft?", a: ["Öfter als 20 Mal", "5 bis 20 Mal", "1 bis 4 Mal", "Noch nie"] },
+  { name: "Zum Schluss", q: "Wenn der Weg klar ist: Wann willst du starten?", a: ["Sofort", "In 1 bis 3 Monaten", "Irgendwann", "Will mich nur informieren"] }
+];
+
+const Q = [
+  ...STATIONS.flatMap((s, n) => s.levers.map((l) => ({ part: `Station ${n + 1} von 6 · ${s.name}`, q: l.q, a: l.a }))),
+  ...FIT.map((f) => ({ part: f.name, q: f.q, a: f.a }))
+];
+
 
 // ---------- Zustand ----------
-const S = { id: crypto.randomUUID(), name: "", i: 0, a: Q.map(() => null), shown: 0, rating: null };
+const S = { id: crypto.randomUUID(), name: "", i: 0, a: Q.map(() => null), shown: 0 };
 const params = new URLSearchParams(location.search);
 const tag = (params.get("q") || "direkt").slice(0, 80);
 let firstTag = tag;
@@ -55,7 +116,6 @@ try { firstTag = localStorage.getItem("q_first") || tag; localStorage.setItem("q
 const device = matchMedia("(max-width: 767px)").matches ? "mobil" : "desktop";
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-const eur = (n) => Math.round(n / 100) * 100 >= 1000 ? (Math.round(n / 100) * 100).toLocaleString("de-DE") + " €" : Math.round(n) + " €";
 
 function send(table, row) {
   return fetch(SB + table, {
@@ -87,163 +147,114 @@ $("#start-form").addEventListener("submit", (e) => {
 // ---------- Fragen ----------
 function renderQ() {
   const q = Q[S.i];
-  $("#q-part").textContent = `Teil ${q.p + 1} von ${PARTS.length} · ${q.part}`;
+  $("#q-part").textContent = q.part;
   $("#q-count").textContent = `Frage ${S.i + 1} von ${Q.length}`;
   $("#q-bar").style.width = `${(S.i / Q.length) * 100}%`;
-  $("#q-text").textContent = q.text;
-  $("#q-hint").textContent = q.max === 0 ? "Freiwillig. Deine eigenen Worte helfen mir am meisten." : q.max > 1 && q.max < q.opts.length ? `Bis zu ${q.max} Antworten` : q.max > 1 ? "Mehrere Antworten möglich" : "";
+  $("#q-text").textContent = q.q;
   $("#q-back").hidden = S.i === 0;
-  const box = $("#q-opts");
-  const prev = S.a[S.i];
-  if (q.max === 0) {
-    box.innerHTML = `<textarea id="q-free" rows="5" maxlength="1200" placeholder="Schreib einfach drauflos."></textarea>`;
-    $("#q-free").value = prev || "";
-    $("#q-next").hidden = false; $("#q-next").disabled = false;
-    $("#q-next").textContent = (prev || "").trim() ? "Weiter" : "Überspringen";
-    $("#q-free").addEventListener("input", (e) => ($("#q-next").textContent = e.target.value.trim() ? "Weiter" : "Überspringen"));
-    return;
-  }
-  const multi = q.max > 1;
-  box.innerHTML = q.opts.map((o, k) => {
-    const on = multi ? (prev || []).includes(o) : prev === o;
-    return `<button type="button" class="opt" role="${multi ? "checkbox" : "radio"}" aria-checked="${on}" data-k="${k}"><span class="opt__mark" aria-hidden="true"></span><span>${esc(o)}</span></button>`;
-  }).join("");
-  box.setAttribute("role", multi ? "group" : "radiogroup");
-  $("#q-next").hidden = !multi;
-  $("#q-next").textContent = "Weiter";
-  $("#q-next").disabled = multi && !(prev || []).length;
+  $("#q-opts").innerHTML = q.a.map((o, k) =>
+    `<button type="button" class="opt" role="radio" aria-checked="${S.a[S.i] === k}" data-k="${k}"><span class="opt__mark" aria-hidden="true"></span><span>${esc(o)}</span></button>`).join("");
 }
 
+let locked = false;
 $("#q-opts").addEventListener("click", (e) => {
-  const b = e.target.closest(".opt"); if (!b) return;
-  const q = Q[S.i], o = q.opts[+b.dataset.k];
-  if (q.max === 1) {
-    S.a[S.i] = o;
-    b.setAttribute("aria-checked", "true");
-    setTimeout(next, 180);
-    return;
-  }
-  let sel = S.a[S.i] || [];
-  if (sel.includes(o)) sel = sel.filter((x) => x !== o);
-  else if (sel.length < q.max) sel = [...sel, o];
-  else return;
-  S.a[S.i] = sel;
-  renderQ();
+  const b = e.target.closest(".opt"); if (!b || locked) return;
+  locked = true;
+  S.a[S.i] = +b.dataset.k;
+  b.setAttribute("aria-checked", "true");
+  track("answer", S.i + 1, S.a[S.i], Math.round(performance.now() - S.shown));
+  setTimeout(() => {
+    locked = false;
+    if (S.i < Q.length - 1) { S.i++; renderQ(); S.shown = performance.now(); if (scrollY > 0) scrollTo({ top: 0, behavior: "smooth" }); } else finish();
+  }, 180);
 });
-
-function next() {
-  const q = Q[S.i];
-  if (q.max === 0) S.a[S.i] = $("#q-free").value.trim() || null;
-  track("answer", S.i + 1, S.a[S.i] === null ? null : S.a[S.i], Math.round(performance.now() - S.shown));
-  if (S.i < Q.length - 1) { S.i++; renderQ(); S.shown = performance.now(); window.scrollTo(0, 0); return; }
-  finish();
-}
-$("#q-next").addEventListener("click", next);
 $("#q-back").addEventListener("click", () => { if (S.i > 0) { S.i--; renderQ(); S.shown = performance.now(); } });
 
-// ---------- Auswertung (feste Rechnung, keine KI) ----------
-const A = (n) => S.a[n - 1];
-const idx = (n) => Q[n - 1].opts.indexOf(A(n));
-const has = (n, o) => (A(n) || []).includes(o);
-const HOURS = [3, 8, 13, 18, 22], PRICE = [60, 85, 120, 170, 230];
-const REV = [2000, 4000, 6000, 8500, 12500, 18000, null];
+// ---------- Auswertung (feste Regeln, keine KI) ----------
+const list = (items) => `<ul>${items.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>`;
 
-const BREMSE = {
-  "Zu wenig Anfragen": "Zu wenig Menschen fragen bei dir an. Das liegt selten am Coaching. Meist sehen die Richtigen nicht klar genug, wofür du stehst und was der nächste Schritt ist.",
-  "Falsche Leute im Gespräch": "Es kommen die Falschen ins Gespräch. Dann fehlt vor dem Gespräch ein Filter, zum Beispiel ein Preis, den jeder schon vorher kennt.",
-  "Erstgespräche werden selten zu Kunden": "Gespräche werden selten zu Kunden. Oft liegt es nicht an dir, sondern daran, dass am Ende kein klares Angebot mit festem Preis auf dem Tisch liegt.",
-  "Zu wenig pro Kunde": "Du verdienst zu wenig pro Kunde. Das ist der stärkste Hebel, weil er keine einzige zusätzliche Stunde kostet.",
-  "Kein klares Paket": "Dir fehlt ein klares Paket. Ohne Paket verkaufst du Zeit, und Zeit hat eine Obergrenze.",
-  "Alles hängt an meiner Zeit": "Alles hängt an deiner Zeit. Solange jeder Euro eine Stunde braucht, ist dein Umsatz gedeckelt.",
-  "Keine Zeit fürs Marketing": "Dir fehlt Zeit fürs Marketing. Dann braucht es einen Ablauf, der mit wenig Zeit pro Woche auskommt, statt mehr Disziplin.",
-  "Weiß nicht, was ich posten soll": "Du weißt nicht, was du posten sollst. Die besten Themen stehen in den Fragen, die dir Kunden im Gespräch stellen.",
-  "Technik überfordert mich": "Die Technik überfordert dich. Für den Anfang reicht viel weniger davon, als die meisten denken.",
-  "Höhere Preise fühlen sich komisch an": "Höhere Preise fühlen sich komisch an. Das ändert sich meist, sobald der Preis an einem klaren Ergebnis hängt statt an Stunden.",
-  "Umsatz schwankt stark": "Dein Umsatz schwankt stark. Pakete mit fester Laufzeit machen ihn planbar, weil ein Verkauf mehrere Monate trägt."
-};
-
-function evaluate() {
-  const h = HOURS[idx(4)], p = PRICE[idx(5)], r = REV[idx(7)];
-  const cap = h * p * 4.3;
-  const out = { cap: Math.round(cap), rev: r, lever: "", stage: 1, steps: [], flag: null };
-  const lines = [];
-  lines.push(`Du gibst etwa ${h} Stunden pro Woche zu etwa ${eur(p)}. Wenn jede Woche voll ist, sind das im Monat rund ${eur(cap)}.`);
-  if (r) {
-    lines.push(`Dein Umsatz liegt bei etwa ${eur(r)}. Das Doppelte wären ${eur(2 * r)}.`);
-    if (2 * r > cap * 1.05) {
-      const need = Math.ceil((2 * r) / (p * 4.3));
-      out.lever = "preis";
-      lines.push(`Mit mehr Stunden kommst du da nicht hin: Dafür bräuchtest du rund ${need} Stunden Coaching pro Woche. Bei dir steckt das Doppelte im Preis pro Kunde, also in einem Paket statt einzelner Stunden.`);
-    } else {
-      out.lever = "anfragen";
-      lines.push(`Dein Kalender hätte noch Platz. Bei dir steckt das Doppelte zuerst in mehr passenden Anfragen und darin, dass mehr Gespräche zu Kunden werden.`);
-    }
-    if (r > cap * 1.6 || r < cap * 0.35) out.flag = `Stunden x Preis ≈ ${Math.round(cap)} €, genannt ${r} €`;
-  } else {
-    out.lever = "preis";
-    lines.push(`Das ist deine Obergrenze, solange du Stunden verkaufst. Mehr geht nur über mehr pro Kunde.`);
-  }
-  if (idx(10) === 0 || idx(10) === 1) lines.push(`Und wenn du vier Wochen ausfällst, bleibt ${idx(10) === 0 ? "nichts" : "weniger als die Hälfte"}. Dein Umsatz hängt an deiner Zeit.`);
-  out.calc = lines;
-
-  const firstBremse = (A(20) || [])[0];
-  out.bremse = firstBremse ? BREMSE[firstBremse] : "";
-
-  const hoursOnly = idx(6) <= 1;
-  if (hoursOnly || has(20, "Kein klares Paket")) out.stage = 1;
-  else if (idx(17) <= 2) out.stage = 2;
-  else out.stage = 3;
-
-  const c = [];
-  if (out.stage === 1) c.push("Schreib auf, mit welchem Problem die meisten Kunden zu dir kommen und was am Ende anders ist. Daraus wird der Kern deines Pakets.");
-  if (idx(13) === 4 || idx(8) === 5 || idx(11) === 6) c.push("Führ ab heute eine einfache Liste: woher jeder Kunde kommt und was er insgesamt zahlt. Nach einem Monat weißt du, wo du ansetzen musst.");
-  if (idx(16) >= 1) c.push("Fass bei jedem „Ich überlege es mir“ zweimal nach: nach zwei Tagen und nach einer Woche, jedes Mal mit einer kurzen Frage.");
-  if (idx(15) >= 2) c.push("Leg fest, wann ein Interessent deinen Preis erfährt, und halte dich jedes Mal daran. Unklare Preise kosten dich Gespräche.");
-  if (idx(13) === 0) c.push("Schreib nach jedem Gespräch ohne Kauf den Grund auf. Nach fünf Gesprächen siehst du ein Muster.");
-  if (idx(17) === 0) c.push("Fang mit einem Beitrag pro Woche an, der eine Frage beantwortet, die dir Kunden immer wieder stellen.");
-  if (idx(17) === 1 || idx(17) === 2) c.push("Beende jeden Beitrag mit einer klaren Einladung, dir ein Stichwort zu schreiben. Dann weißt du, welcher Beitrag Gespräche bringt.");
-  if (idx(18) === 0 || idx(18) === 1) c.push("Schau dir den Link in deinem Profil an: Ein Kalender verlangt viel von jemandem, der dich gerade erst entdeckt.");
-  c.push("Rechne aus, was dir ein Kunde im Schnitt insgesamt bringt, und setz dir das Doppelte als Ziel für dein erstes Paket.");
-  out.steps = c.slice(0, 3);
-  return out;
-}
-
+// Bewertung für Termin-Knopf und Setter: A = schon mindestens 5-mal verkauft und Start innerhalb von 3 Monaten.
 function score() {
-  const raus = idx(2) === 2 || idx(3) === 1 || idx(7) === 0;
-  let s = 0;
-  const rv = idx(7);
-  if (rv === 2 || rv === 3) s += 25; else if (rv === 1 || rv === 4) s += 12;
-  if (idx(13) === 1 || idx(13) === 2) s += 20;
-  if (idx(26) === 0) s += 20; else if (idx(26) === 1) s += 12;
-  if (idx(22) >= 2) s += 15;
-  if (["Zu wenig pro Kunde", "Erstgespräche werden selten zu Kunden", "Kein klares Paket"].some((o) => has(20, o))) s += 10;
-  if (idx(24) >= 1) s += 10;
-  return { score: s, grade: raus ? "raus" : s >= 65 ? "A" : s >= 40 ? "B" : "C" };
+  const [bought, start] = S.a.slice(-2);
+  const s = (2 - Math.min(bought, 2)) * 25 + (3 - start) * 16 + Math.round(S.a.slice(0, 36).reduce((n, k) => n + k, 0) / 72 * 2) ;
+  const grade = bought <= 1 && start <= 1 ? "A" : start === 3 ? "C" : bought <= 2 && start <= 1 ? "B" : "C";
+  return { score: Math.min(100, s), grade };
 }
 
 let RESULT, SCORE;
 function finish() {
+  const res = STATIONS.map((s, n) => {
+    const a = S.a.slice(n * 6, n * 6 + 6);
+    const points = a.reduce((sum, k) => sum + 2 - k, 0);
+    return { s, n, a, points, light: points >= 10 ? 2 : points >= 6 ? 1 : 0, open: a.filter((k) => k > 0).length };
+  });
+  // Die zwei schwächsten Stationen mit offenen Hebeln, gezeigt in der Reihenfolge des Wegs.
+  const focus = res.filter((r) => r.open).sort((x, y) => x.points - y.points || x.n - y.n).slice(0, 2).sort((x, y) => x.n - y.n);
+  const title = focus.length ? "hier verlierst du Anfragen." : "dein Weg steht.";
+  const lead = focus.length
+    ? `Fang mit „${focus[0].s.name}“ an. ${focus[0].n === 0 && res[2].open ? "Deine Reels sind wahrscheinlich nicht das erste Problem: Solange die Positionierung wackelt, zeigen sie es nur." : "Alles danach bringt mehr, wenn diese Stelle sitzt."}`
+    : "Nach deinen Antworten fehlt nichts Offensichtliches. Jetzt lohnt es sich zu messen, welches Reel Anfragen bringt.";
+  const rest = res.filter((r) => r.open && !focus.includes(r));
+
+  // Für Mail und Setter: dieselbe Roadmap als Daten
+  RESULT = {
+    title, lead,
+    plan: res.map((r) => ({ name: r.s.name, open: r.open, light: r.light })),
+    focus: focus.map((r) => ({ name: r.s.name, idee: r.s.idee, vorher: r.s.vorher, nachher: r.s.nachher, sitzt: r.s.sitzt, vorlage: r.s.vorlage,
+      levers: r.s.levers.flatMap((l, i) => r.a[i] === 0 ? [] : [{ name: l.name, antwort: l.a[r.a[i]], befund: l.befund, tun: l.tun }]) })),
+    rest: rest.map((r) => ({ name: r.s.name, open: r.open, tips: r.s.levers.flatMap((l, i) => r.a[i] === 0 ? [] : [`${l.name}: ${l.tun[0]}`]) }))
+  };
+  SCORE = score();
+  track("finish", null, { answers: answerTexts(), focus: RESULT.focus.map((f) => f.name), grade: SCORE.grade });
+
   $("#q-bar").style.width = "100%";
-  RESULT = evaluate(); SCORE = score();
-  const answers = Object.fromEntries(Q.map((q, k) => ["q" + (k + 1), S.a[k]]));
-  track("finish", null, { answers, stage: RESULT.stage, lever: RESULT.lever, grade: SCORE.grade });
   $("#r-name").textContent = S.name;
-  $("#r-calc").innerHTML = RESULT.calc.map((l) => `<p>${esc(l)}</p>`).join("");
-  $("#r-bremse").textContent = RESULT.bremse;
-  $("#r-bremse-box").hidden = !RESULT.bremse;
-  document.querySelectorAll("#r-stages li").forEach((li, k) => li.classList.toggle("is-here", k + 1 === RESULT.stage));
-  $("#r-steps").innerHTML = RESULT.steps.map((s) => `<li>${esc(s)}</li>`).join("");
+  $("#r-title").textContent = title;
+  $("#r-lead").textContent = lead;
+
+  $("#r-plan").innerHTML = res.map((r) =>
+    `<li class="l${r.light}"><b>${r.s.name}${r === focus[0] ? "<em>Hier zuerst</em>" : ""}</b><span>${r.open ? `${r.open} von 6 Hebeln offen` : "Alle 6 Hebel sitzen"}</span></li>`).join("");
+
+  $("#r-focus").innerHTML = focus.map((r, k) => `
+    <section class="card station">
+      <p class="station__no">${k === 0 ? "Zuerst" : "Danach"}</p>
+      <h2>${r.s.name}</h2>
+      <p class="station__idee">${esc(r.s.idee)}</p>
+      ${r.s.levers.map((l, i) => r.a[i] === 0 ? "" : `
+        <div class="lever l${2 - r.a[i]}">
+          <h3>${esc(l.name)}</h3>
+          <p class="lever__you">Deine Antwort: ${esc(l.a[r.a[i]])}</p>
+          <p>${esc(l.befund)}</p>
+          <p class="lever__label">So würde ich es lösen</p>
+          ${list(l.tun)}
+        </div>`).join("")}
+      <div class="ba">
+        <div><span>Vorher</span><p>${esc(r.s.vorher)}</p></div>
+        <div class="ba__after"><span>Nachher</span><p>${esc(r.s.nachher)}</p></div>
+      </div>
+      <div class="tpl">
+        <div class="tpl__head"><b>${esc(r.s.vorlage[0])}</b><button type="button" class="copy">Kopieren</button></div>
+        <pre>${esc(r.s.vorlage[1])}</pre>
+      </div>
+      <p class="station__done"><b>Es sitzt, wenn</b> ${esc(r.s.sitzt)}</p>
+    </section>`).join("");
+
+  $("#r-rest").hidden = !rest.length;
+  $("#r-rest-list").innerHTML = rest.map((r) => `
+    <details>
+      <summary>${r.s.name}<span>${r.open} von 6 offen</span></summary>
+      ${list(r.s.levers.flatMap((l, i) => r.a[i] === 0 ? [] : [`${l.name}: ${l.tun[0]}`]))}
+    </details>`).join("");
   show("s-result");
   track("roadmap_view");
 }
+const answerTexts = () => Object.fromEntries(Q.map((q, k) => ["q" + (k + 1), S.a[k] === null ? null : q.a[S.a[k]]]));
 
-// Bewertung 1–5
-$("#rating").addEventListener("click", (e) => {
-  const b = e.target.closest("button"); if (!b) return;
-  S.rating = +b.dataset.v;
-  document.querySelectorAll("#rating button").forEach((x) => x.setAttribute("aria-pressed", x === b));
-  $("#rating-thanks").hidden = false;
-  track("rating", null, S.rating);
+$("#r-focus").addEventListener("click", (e) => {
+  const b = e.target.closest(".copy"); if (!b) return;
+  track("copy", null, b.closest(".station").querySelector("h2").textContent);
+  navigator.clipboard.writeText(b.closest(".tpl").querySelector("pre").textContent)
+    .then(() => (b.textContent = "Kopiert"), () => (b.textContent = "Bitte markieren"));
 });
 
 $("#to-contact").addEventListener("click", () => { $("#c-name").textContent = S.name; show("s-contact"); });
@@ -256,11 +267,11 @@ $("#contact-form").addEventListener("submit", async (e) => {
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { err.textContent = "Bitte prüf deine E-Mail-Adresse."; err.hidden = false; f.email.focus(); return; }
   err.hidden = true; btn.disabled = true; btn.textContent = "Wird gesendet …";
   const ig = f.instagram.value.trim().replace(/^@/, "").replace(/^https?:\/\/(www\.)?instagram\.com\//, "").replace(/\/.*$/, "").slice(0, 60) || null;
-  const answers = Object.fromEntries(Q.map((q, k) => ["q" + (k + 1), S.a[k]]));
-  const result = { ...RESULT, rating: S.rating, first_tag: firstTag, device };
   const lead = {
     id: S.id, first_name: S.name, email, phone: f.phone.value.trim().slice(0, 40) || null,
-    call_ok: f.call_ok.checked, instagram: ig, answers, result, score: SCORE.score, grade: SCORE.grade, tag
+    call_ok: f.call_ok.checked, instagram: ig, answers: answerTexts(),
+    result: { ...RESULT, quiz: "reel-vorbei", mails_ok: f.mails.checked, first_tag: firstTag, device },
+    score: SCORE.score, grade: SCORE.grade, tag
   };
   try {
     const res = await send("leads", lead);
@@ -269,11 +280,10 @@ $("#contact-form").addEventListener("submit", async (e) => {
     btn.disabled = false; btn.textContent = "Roadmap anfordern";
     err.textContent = "Das hat nicht geklappt. Versuch es bitte gleich noch einmal."; err.hidden = false; return;
   }
-  track("contact", null, { call_ok: lead.call_ok, instagram: !!ig, phone: !!lead.phone });
+  track("contact", null, { call_ok: lead.call_ok, instagram: !!ig, phone: !!lead.phone, mails: lead.result.mails_ok });
   // n8n holt den Lead selbst aus Supabase (claim_lead), hier geht nur die Kennung raus.
   if (CFG.webhook) fetch(CFG.webhook + "?id=" + S.id, { method: "POST", keepalive: true, mode: "no-cors" }).catch(() => {});
   $("#t-name").textContent = S.name;
-  $("#t-ig").hidden = !ig;
   const cal = $("#t-cal");
   if (CFG.cal && SCORE.grade === "A") {
     const u = new URL(CFG.cal);

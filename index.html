@@ -3,128 +3,162 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Wo steckt dein Doppeltes? | GetUScaled</title>
-  <meta name="description" content="Für 1:1-Coaches: 30 kurze Fragen, etwa 5 Minuten. Am Ende siehst du aus deinen eigenen Zahlen, wo bei dir der doppelte Monatsumsatz steckt.">
+  <title>Reel vorbei. Und dann? | GetUScaled</title>
+  <meta name="description" content="Für Coaches, Berater und Trainer: 38 kurze Fragen, etwa 6 Minuten. Am Ende siehst du, wo du Leute zwischen Reel und Anfrage verlierst, und wie ich es lösen würde.">
   <meta name="robots" content="noindex">
-  <link rel="preload" href="fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="quiz.css?v=2">
+  <link rel="stylesheet" href="quiz.css?v=3">
+  <style>
+        .plan { list-style: none; margin: 14px 0 0; padding: 0; }
+    .plan li { position: relative; padding: 0 0 18px 34px; }
+    .plan li::before { content: ""; position: absolute; left: 0; top: 4px; width: 16px; height: 16px; border-radius: 4px; background: var(--c); }
+    .plan li::after { content: ""; position: absolute; left: 7px; top: 24px; bottom: 2px; border-left: 2px dashed rgba(255,255,255,.45); }
+    .plan li:last-child { padding-bottom: 0; } .plan li:last-child::after { display: none; }
+    .plan b { display: block; } .plan span { font-size: 14px; color: rgba(255,255,255,.82); }
+    .l0 { --c: #dfe7ff; } .l1 { --c: #8fb2ff; } .l2 { --c: #2371FC; }
+    .card--blue .l0 { --c: rgba(255,255,255,.22); } .card--blue .l1 { --c: rgba(255,255,255,.6); } .card--blue .l2 { --c: #fff; }
+    .plan em { font-style: normal; font-size: 12px; font-weight: 600; margin-left: 8px; padding: 1px 7px; border-radius: 4px; background: #fff; color: var(--blue); vertical-align: 1px; }
+
+    .station { margin-top: 28px; }
+    .station h2 { font-size: 28px; }
+    .station__no { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--blue2); }
+    .station .station__no { margin: 0 0 4px; }
+    .station__idee { color: var(--ink-2); }
+    .lever { margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--line); }
+    .lever h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 4px; font-size: 18px; font-weight: 620; }
+    .lever h3::before { content: ""; width: 12px; height: 12px; border-radius: 3px; background: var(--c); flex: none; }
+    .lever .lever__you { font-size: 14px; color: var(--ink-3); margin-bottom: 8px; }
+    .lever .lever__label { margin: 14px 0 6px; font-weight: 600; font-size: 15px; color: var(--blue); }
+    .lever ul, details ul { margin: 0; padding-left: 20px; } .lever li, details li { margin: 0 0 8px; } .lever li::marker, details li::marker { color: var(--blue2); }
+    .ba { display: grid; gap: 10px; margin-top: 24px; }
+    .ba > div { padding: 14px 16px; border-radius: 12px; background: var(--tint); }
+    .ba .ba__after { background: var(--blue-soft); }
+    .ba span { display: block; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 6px; }
+    .ba p { white-space: pre-line; }
+    .tpl { margin-top: 14px; border: 1px solid var(--line-strong); border-radius: 12px; overflow: hidden; }
+    .tpl__head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 8px 8px 16px; background: var(--tint); }
+    .copy { font: inherit; font-size: 14px; font-weight: 600; min-height: 36px; padding: 0 14px; border: 0; border-radius: 8px; background: var(--blue2); color: #fff; cursor: pointer; }
+    .tpl pre { margin: 0; padding: 14px 16px; background: #fff; font: 14.5px/1.55 ui-monospace, SFMono-Regular, Menlo, monospace; white-space: pre-wrap; }
+    .station__done { margin-top: 20px !important; }
+    details { border-top: 1px solid var(--line); padding: 14px 0; } details:first-of-type { border-top: 0; }
+    summary { cursor: pointer; font-weight: 600; } summary span { font-weight: 400; color: var(--ink-3); margin-left: 10px; }
+    details ul { margin-top: 12px; }
+      .kopf__figur--ruhig { animation: jubeln 1.1s var(--spring) both .2s; }
+  </style>
 </head>
-<body data-webhook="https://translucent-hedgehog.pikapod.net/webhook/quiz-lead" data-cal="https://cal.com/pascal-brunner/erstgesprach">
+<body data-screen="s-start" data-webhook="https://translucent-hedgehog.pikapod.net/webhook/quiz-lead" data-cal="https://cal.com/pascal-brunner/erstgesprach">
   <header class="top">
     <img class="top__logo" src="assets/getuscaled-logo.png" alt="GetUScaled" width="600" height="200">
   </header>
 
   <main>
-    <!-- Start -->
     <section class="screen" id="s-start">
-      <p class="eyebrow">Für 1:1-Coaches</p>
-      <h1>In deinem Coaching steckt das Doppelte. <span class="accent">Ich zeig dir, wo.</span></h1>
-      <p class="lead">30 kurze Fragen, etwa 5 Minuten. Am Ende siehst du aus deinen eigenen Zahlen, wo bei dir der doppelte Monatsumsatz steckt, ohne eine Stunde mehr zu arbeiten.</p>
-      <form id="start-form" class="card" novalidate>
-        <label for="name">Wie heißt du?</label>
-        <input id="name" name="name" autocomplete="given-name" placeholder="Dein Vorname" maxlength="60" required>
-        <button class="btn" type="submit">Los geht's</button>
-        <p class="fine">Kein Konto, keine E-Mail nötig. Deinen Namen siehst nur du, bis du dir die Roadmap schicken lässt. Deine Antworten speichere ich ohne Namen, um das Quiz besser zu machen. <a href="datenschutz.html">Datenschutz</a></p>
-      </form>
+      <div class="stage">
+        <img class="stage__logo" src="assets/getuscaled-logo.png" alt="GetUScaled" width="600" height="200">
+        <img class="stage__foto" src="assets/pascal-blau-cutout-fade.webp" alt="Pascal Brunner">
+        <h1>Reel vorbei. <span>Und dann?</span></h1>
+        <small>Für Coaches, Berater und Trainer</small>
+      </div>
+      <div class="side">
+        <p class="eyebrow">Der Roadmap-Test</p>
+        <h2>Wo verlierst du Leute zwischen Reel und Anfrage?</h2>
+        <p class="lead">Rate nicht. Teste es. 38 kurze Fragen, etwa 6 Minuten. Am Ende bekommst du deine Roadmap: wo auf dem Weg vom Reel zur Anfrage du Leute verlierst, und wie ich es lösen würde.</p>
+        <form id="start-form" novalidate>
+          <label for="name">Wie heißt du?</label>
+          <input id="name" name="name" autocomplete="given-name" placeholder="Dein Vorname" maxlength="60" required>
+          <button class="btn" type="submit">Test starten</button>
+          <p class="fine">Kein Konto, keine E-Mail nötig. <a href="datenschutz.html">Datenschutz</a></p>
+        </form>
+        <ul class="vorteile"><li>6 Stationen vom Reel bis zur Anfrage</li><li>Sofort deine persönliche Roadmap</li><li>Mit Vorlagen zum Kopieren</li></ul>
+      </div>
     </section>
 
-    <!-- Fragen -->
     <section class="screen" id="s-quiz" hidden>
-      <div class="progress">
-        <div class="progress__meta"><span id="q-part"></span><span id="q-count"></span></div>
-        <div class="progress__track"><div class="progress__bar" id="q-bar"></div></div>
+      <div class="head">
+        <img class="head__logo" src="assets/getuscaled-logo.png" alt="GetUScaled" width="600" height="200">
+        <div class="punkte" id="punkte" aria-hidden="true"></div>
+        <div class="progress">
+          <div class="progress__meta"><span id="q-part"></span><span id="q-count"></span></div>
+          <div class="progress__track"><div class="progress__bar" id="q-bar"></div></div>
+        </div>
+        <h2 id="q-text" class="q"></h2>
       </div>
-      <h2 id="q-text" class="q"></h2>
-      <p id="q-hint" class="hint"></p>
-      <div id="q-opts" class="opts"></div>
-      <div class="q-nav">
-        <button type="button" class="btn btn--ghost" id="q-back">Zurück</button>
-        <button type="button" class="btn" id="q-next" hidden>Weiter</button>
+      <div class="weg" id="weg" aria-hidden="true">
+        <div class="weg__linie"></div>
+        <div class="blase" id="blase"></div>
+        <div class="figur" id="figur"><img src="assets/figur/steht.webp" alt="" width="456" height="480"></div>
+      </div>
+      <div class="quiz-body">
+        <p class="hint"></p>
+        <div id="q-opts" class="opts" role="radiogroup"></div>
+        <div class="q-nav"><button type="button" class="btn btn--ghost" id="q-back">‹ Zurück</button></div>
       </div>
     </section>
 
-    <!-- Auswertung -->
-    <section class="screen" id="s-result" hidden>
-      <p class="eyebrow">Deine Auswertung</p>
-      <h1><span id="r-name"></span>, hier ist deine Auswertung.</h1>
-      <p class="lead">Alles hier rechnet nur mit deinen Antworten. Kein Durchschnitt, keine Schätzung von mir.</p>
+    <section class="screen inhalt" id="s-result" hidden>
+      <div class="kopf">
+        <div><p class="eyebrow">Deine Roadmap</p>
+        <h1><span id="r-name"></span>, <span id="r-title"></span></h1></div>
+        <img class="kopf__figur" src="assets/figur/jubel.webp" alt="" width="456" height="480">
+      </div>
+      <p class="lead" id="r-lead"></p>
 
-      <div class="card">
-        <h2>Wo das Doppelte steckt</h2>
-        <div id="r-calc"></div>
+      <div class="card card--blue">
+        <h2>Vom Reel zur Anfrage</h2>
+        <ol class="plan" id="r-plan"></ol>
       </div>
 
-      <div class="card" id="r-bremse-box">
-        <h2>Was dich am meisten bremst</h2>
-        <p id="r-bremse"></p>
-      </div>
+      <div id="r-focus"></div>
 
-      <div class="card">
-        <h2>Deine Reihenfolge</h2>
-        <ol class="stages" id="r-stages">
-          <li><b>Fundament.</b> Ein Paket mit festem Preis, das du sicher verkaufst.<span class="here">Hier stehst du</span></li>
-          <li><b>Kunden über deine eigenen Inhalte.</b> Beiträge und Videos, die passende Menschen zu dir bringen.<span class="here">Hier stehst du</span></li>
-          <li><b>Werbung.</b> Erst wenn beides läuft, lohnt sich Geld für Anzeigen.<span class="here">Hier stehst du</span></li>
-        </ol>
-      </div>
-
-      <div class="card">
-        <h2>Deine ersten drei Schritte</h2>
-        <ol class="steps" id="r-steps"></ol>
+      <div class="card" id="r-rest">
+        <h2>Deine anderen Baustellen</h2>
+        <div id="r-rest-list"></div>
       </div>
 
       <div class="card card--quiet">
-        <h2>Wie hilfreich war das für dich?</h2>
-        <div class="rating" id="rating" role="group" aria-label="Bewertung von 1 bis 5">
-          <button type="button" data-v="1" aria-pressed="false">1</button><button type="button" data-v="2" aria-pressed="false">2</button><button type="button" data-v="3" aria-pressed="false">3</button><button type="button" data-v="4" aria-pressed="false">4</button><button type="button" data-v="5" aria-pressed="false">5</button>
-        </div>
-        <div class="rating__labels"><span>gar nicht</span><span>sehr</span></div>
-        <p class="fine" id="rating-thanks" hidden>Danke dir.</p>
-      </div>
-
-      <div class="card card--blue">
-        <h2>Willst du die ganze Roadmap?</h2>
-        <p>Mit den Schritten für die nächsten 90 Tage, zugeschnitten auf deine Antworten. Kostenlos per E-Mail.</p>
-        <button class="btn btn--light" type="button" id="to-contact">Roadmap zuschicken</button>
+        <h2>Roadmap behalten?</h2>
+        <p>Ich schick sie dir per E-Mail.</p>
+        <button class="btn" type="button" id="to-contact">Roadmap zuschicken</button>
       </div>
     </section>
 
-    <!-- Kontakt -->
-    <section class="screen" id="s-contact" hidden>
-      <p class="eyebrow">Fast geschafft</p>
-      <h1>Wohin soll die Roadmap, <span id="c-name"></span>?</h1>
-      <form id="contact-form" class="card" novalidate>
+    <section class="screen inhalt" id="s-contact" hidden>
+      <div class="kopf">
+        <div><p class="eyebrow">Fast geschafft</p>
+        <h1>Wohin soll deine Roadmap, <span id="c-name"></span>?</h1></div>
+        <img class="kopf__figur kopf__figur--ruhig" src="assets/figur/steht-oben.webp" alt="" width="456" height="480">
+      </div>
+      <form id="contact-form" class="card" novalidate style="margin-top:24px">
         <label for="email">E-Mail</label>
-        <input id="email" name="email" type="email" autocomplete="email" required maxlength="200">
+        <input id="email" name="email" type="email" autocomplete="email" maxlength="200">
+        <label for="instagram">Dein Instagram-Name <span class="opt-label">(freiwillig)</span></label>
+        <input id="instagram" name="instagram" autocomplete="off" placeholder="@deinname" maxlength="80">
         <label for="phone">Telefon <span class="opt-label">(freiwillig)</span></label>
         <input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="40">
-        <label class="check"><input type="checkbox" name="call_ok"> <span>Ihr dürft mich anrufen, um die Roadmap mit mir durchzugehen.</span></label>
-        <div class="bonus">
-          <label for="instagram">Dein Instagram-Name <span class="opt-label">(freiwillig)</span></label>
-          <input id="instagram" name="instagram" autocomplete="off" placeholder="@deinname" maxlength="80">
-          <p class="fine">Dann schau ich mir dein Profil an und schick dir eine kurze Analyse per DM. Auch kostenlos.</p>
-        </div>
+        <label class="check"><input type="checkbox" name="call_ok"> <span>Du darfst mich anrufen, um die Roadmap mit mir durchzugehen.</span></label>
+        <label class="check"><input type="checkbox" name="mails"> <span>Schick mir auch zwei Mails mit einer passenden Funnel-Analyse und einer Einladung zum Gespräch. Abbestellen geht jederzeit.</span></label>
         <p class="error" id="c-error" hidden></p>
         <button class="btn" type="submit">Roadmap anfordern</button>
-        <p class="fine">Ich nutze deine Angaben, um dir die Roadmap zu schicken und, wenn du es oben erlaubst, dich anzurufen. Kein Newsletter ohne Frage. <a href="datenschutz.html">Datenschutz</a></p>
+        <p class="fine">Deine E-Mail nutze ich, um dir die Roadmap zu schicken. <a href="datenschutz.html">Datenschutz</a></p>
       </form>
     </section>
 
-    <!-- Danke -->
-    <section class="screen" id="s-thanks" hidden>
-      <p class="eyebrow">Erledigt</p>
-      <h1>Danke, <span id="t-name"></span>.</h1>
-      <p class="lead">Deine Roadmap ist auf dem Weg in dein Postfach. Schau auch im Spam-Ordner nach, falls sie nicht in ein paar Minuten da ist.</p>
-      <p class="lead" id="t-ig" hidden>Die Analyse deines Profils schick ich dir in den nächsten Tagen per DM.</p>
+    <section class="screen inhalt" id="s-thanks" hidden>
+      <div class="kopf">
+        <div><p class="eyebrow">Erledigt</p>
+        <h1>Danke, <span id="t-name"></span>.</h1></div>
+        <img class="kopf__figur" src="assets/figur/jubel.webp" alt="" width="456" height="480">
+      </div>
+      <p class="lead">Deine Roadmap kommt per E-Mail. Schau auch im Spam-Ordner nach, falls sie nicht in ein paar Minuten da ist.</p>
       <div class="card card--blue" id="t-cal" hidden>
-        <h2>Lieber gleich gemeinsam durchgehen?</h2>
-        <p>Buch dir ein kostenloses Gespräch. Wir schauen auf deine Zahlen und den ersten Schritt.</p>
-        <a class="btn btn--light" href="#" target="_blank" rel="noopener">Gespräch buchen</a>
+        <h2>Sollen wir sie zusammen umsetzen?</h2>
+        <p>Im Erstgespräch gehen wir deine Roadmap durch und schauen, ob ein Pilotplatz passt.</p>
+        <a class="btn btn--light" href="https://cal.com/pascal-brunner/erstgesprach" target="_blank" rel="noopener">Erstgespräch buchen</a>
       </div>
     </section>
   </main>
 
   <footer class="foot"><span>© 2026 GetUScaled</span><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></footer>
-  <script src="quiz.js?v=4"></script>
+  <script src="quiz.js?v=5"></script>
+  <script src="figur.js?v=1"></script>
 </body>
 </html>
