@@ -15,7 +15,7 @@
 
   const sage = (text) => { sag.textContent = text; sag.classList.remove("neu"); void sag.offsetWidth; sag.classList.add("neu"); };
   // Reaktionen: nie zweimal dieselbe hintereinander
-  const BEWEGUNG = ["huepft", "nickt", "wackelt", "federt", "dreht", "lehnt"];
+  const BEWEGUNG = ["huepft", "wackelt", "dreht", "salto", "seitsprung", "stampft", "tanzt", "staunt"];
   let letzte = "", posenTimer = 0;
   const reagiere = (bild = "steht", wahl = BEWEGUNG) => {
     const moeglich = wahl.filter((b) => b !== letzte), b = zufall(moeglich.length ? moeglich : wahl);
@@ -44,10 +44,10 @@
       if (i % 6 === 0 && i <= 36 && !gezeigt.has(i)) { gezeigt.add(i); zwischenstopp(i / 6 - 1); }
       sage(i === 36 ? "Noch zwei kurze Fragen." : i % 6 === 0 ? `Station ${k + 1}: ${STATIONS[k].name}` : zufall(SPRUECHE[a ?? 2]));
       zuletztAktiv = Date.now();
-      if (i % 6 === 0 && i <= 36) reagiere("jubel", ["huepft", "federt"]);
-      else if (a === 0) reagiere(zufall(["jubel", "steht-oben"]), ["huepft", "federt", "dreht"]);
-      else if (a === 1) reagiere(zufall(["steht", "steht-oben"]), ["nickt", "lehnt", "wackelt"]);
-      else reagiere(zufall(["steht", "steht-links"]), ["nickt", "wackelt", "lehnt"]);
+      if (i % 6 === 0 && i <= 36) reagiere("jubel", ["salto", "tanzt", "dreht"]);
+      else if (a === 0) reagiere(zufall(["jubel", "steht-oben"]), ["salto", "dreht", "huepft", "tanzt"]);
+      else if (a === 1) reagiere(zufall(["steht", "steht-oben"]), ["seitsprung", "staunt", "stampft", "huepft"]);
+      else reagiere(zufall(["steht", "steht-links"]), ["wackelt", "staunt", "stampft", "seitsprung"]);
     }
     zuletzt = i;
   }
