@@ -6,7 +6,7 @@
   <title>Reel vorbei. Und dann? | GetUScaled</title>
   <meta name="description" content="Für Coaches, Berater und Trainer: 38 kurze Fragen, etwa 6 Minuten. Am Ende siehst du, wo du Leute zwischen Reel und Anfrage verlierst, und wie ich es lösen würde.">
   <meta name="robots" content="noindex">
-  <link rel="stylesheet" href="quiz.css?v=3">
+  <link rel="stylesheet" href="quiz.css?v=4">
   <style>
         .plan { list-style: none; margin: 14px 0 0; padding: 0; }
     .plan li { position: relative; padding: 0 0 18px 34px; }
@@ -82,17 +82,19 @@
         </div>
         <h2 id="q-text" class="q"></h2>
       </div>
-      <div class="weg" id="weg" aria-hidden="true">
-        <div class="weg__linie"></div>
-        <div class="blase" id="blase"></div>
-        <div class="figur" id="figur"><img src="assets/figur/steht.webp" alt="" width="456" height="480"></div>
-      </div>
       <div class="quiz-body">
+        <div class="reakt" aria-hidden="true">
+          <img id="figur" src="assets/figur/steht.webp" alt="" width="456" height="480">
+          <div class="sag" id="sag"></div>
+          <div class="ring" id="ring"><span>0/36</span></div>
+        </div>
         <p class="hint"></p>
         <div id="q-opts" class="opts" role="radiogroup"></div>
         <div class="q-nav"><button type="button" class="btn btn--ghost" id="q-back">‹ Zurück</button></div>
       </div>
     </section>
+
+    <div class="stopp" id="stopp" hidden></div>
 
     <section class="screen inhalt" id="s-result" hidden>
       <div class="kopf">
@@ -159,6 +161,6 @@
 
   <footer class="foot"><span>© 2026 GetUScaled</span><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></footer>
   <script src="quiz.js?v=5"></script>
-  <script src="figur.js?v=1"></script>
+  <script src="figur.js?v=2"></script>
 </body>
 </html>

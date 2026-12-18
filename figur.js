@@ -1,57 +1,57 @@
-// Plüsch-Figur und kleine Animationen. Hängt sich an show(), renderQ() und finish() aus quiz.js, ohne die Logik zu ändern.
+// Plüsch-Figur und kleine Belohnungen. Hängt sich an show(), renderQ() und finish() aus quiz.js, ohne die Logik zu ändern.
+// Über den Antworten reagiert die Figur auf jede Antwort; nach jeder Station kommt ein Zwischenstopp als Karte.
 (() => {
-  const fig = $("#figur"), img = fig.querySelector("img"), blase = $("#blase"), weg = $("#weg"), punkte = $("#punkte");
+  const img = $("#figur"), sag = $("#sag"), ring = $("#ring"), punkte = $("#punkte"), stopp = $("#stopp");
   const BILD = (n) => `assets/figur/${n}.webp`;
-  ["steht", "steht-links", "steht-oben", "lauf1", "lauf2", "jubel"].forEach((n) => (new Image().src = BILD(n)));
+  ["steht", "steht-links", "steht-oben", "jubel"].forEach((n) => (new Image().src = BILD(n)));
+  const HEBEL = 36;
+  const SPRUECHE = [
+    ["Sitzt. Stark.", "Das läuft bei dir schon.", "Gut, da musst du nichts machen."],
+    ["Halb ist schon was. Notiert.", "Da steckt noch Luft drin.", "Gut zu wissen. Kommt in deine Roadmap."],
+    ["Notiert. Genau dafür hab ich eine Lösung.", "Ehrliche Antwort. Das macht deine Roadmap genauer.", "Kein Problem. Dafür ist der Test da."]
+  ];
+  const zufall = (a) => a[Math.floor(Math.random() * a.length)];
+  punkte.innerHTML = Array.from({ length: 7 }, (_, k) => `<i${k === 6 ? ' class="klein"' : ""}><b></b></i>`).join("");
 
-  const HALTE = 7; // 6 Stationen + Ziel
-  const halt = (i) => (i < 36 ? Math.floor(i / 6) : 6);
-  const links = (k) => 4 + k * (92 / (HALTE - 1));
-  weg.insertAdjacentHTML("beforeend", Array.from({ length: HALTE }, (_, k) => `<i class="weg__halt${k === 6 ? " ziel" : ""}" style="left:${links(k)}%"></i>`).join(""));
-  punkte.innerHTML = Array.from({ length: HALTE }, (_, k) => `<i${k === 6 ? ' class="klein"' : ""}><b></b></i>`).join("");
+  const sage = (text) => { sag.textContent = text; sag.classList.remove("neu"); void sag.offsetWidth; sag.classList.add("neu"); };
+  const huepf = (bild = "steht") => { img.src = BILD(bild); img.classList.remove("huepft"); void img.offsetWidth; img.classList.add("huepft"); };
 
-  let jetzt = -1, laufTimer = 0, blaseTimer = 0;
-  const sag = (text, ms = 2200) => {
-    clearTimeout(blaseTimer);
-    blase.textContent = text; blase.classList.toggle("rechts", jetzt >= 4); blase.classList.add("zeigt");
-    blaseTimer = setTimeout(() => blase.classList.remove("zeigt"), ms);
-  };
-  const huepf = () => { fig.classList.remove("huepft"); void fig.offsetWidth; fig.classList.add("huepft"); };
-  const schau = () => { img.src = BILD(["steht", "steht-oben", "steht", "steht-links"][Math.floor(Math.random() * 4)]); };
-
-  function laufZu(k, fertig) {
-    const zurueck = k < jetzt; jetzt = k;
-    fig.style.left = blase.style.left = links(k) + "%";
-    fig.classList.remove("ruht"); fig.classList.add("laeuft"); fig.classList.toggle("spiegel", zurueck);
-    let f = 0; clearInterval(laufTimer);
-    laufTimer = setInterval(() => (img.src = BILD(++f % 2 ? "lauf1" : "lauf2")), 140);
-    setTimeout(() => {
-      clearInterval(laufTimer); fig.classList.remove("laeuft", "spiegel"); fig.classList.add("ruht");
-      img.src = BILD("steht"); huepf(); fertig && fertig();
-    }, 1150);
+  let zuletzt = -1; const gezeigt = new Set();
+  function zeige(i) {
+    const k = i < 36 ? Math.floor(i / 6) : 6;
+    punkte.querySelectorAll("b").forEach((b, n) => (b.style.width = (n < k ? 1 : n > k ? 0 : k < 6 ? (i % 6) / 6 : (i - 36) / 2) * 100 + "%"));
+    const fertig = Math.min(i, HEBEL);
+    ring.style.setProperty("--p", (fertig / HEBEL) * 100);
+    ring.querySelector("span").textContent = i < 36 ? `${fertig}/${HEBEL}` : "fast";
+    if (zuletzt === -1) sage(`Hi ${S.name}! Ich bin dabei.`);
+    else if (i > zuletzt) {
+      const a = S.a[i - 1];
+      if (i % 6 === 0 && i <= 36 && !gezeigt.has(i)) { gezeigt.add(i); zwischenstopp(i / 6 - 1); }
+      sage(i === 36 ? "Noch zwei kurze Fragen." : i % 6 === 0 ? `Station ${k + 1}: ${STATIONS[k].name}` : zufall(SPRUECHE[a ?? 2]));
+      huepf(a === 0 ? "steht-oben" : "steht");
+    }
+    zuletzt = i;
   }
 
-  function zeigeWeg(i) {
-    const k = halt(i);
-    weg.querySelectorAll(".weg__halt").forEach((h, n) => { h.classList.toggle("da", n < k || (n === k && i > 0)); h.classList.toggle("jetzt", n === k); });
-    punkte.querySelectorAll("b").forEach((b, n) => {
-      const anteil = n < k ? 1 : n > k ? 0 : k < 6 ? (i % 6) / 6 : (i - 36) / 2;
-      b.style.width = anteil * 100 + "%";
-    });
-    if (jetzt === -1) { // erster Auftritt nach dem Start
-      jetzt = k; fig.style.left = blase.style.left = links(k) + "%";
-      fig.classList.add("kommt", "ruht");
-      setTimeout(() => sag(`Hi ${S.name}! Ich lauf mit.`, 2600), 900);
-      return;
-    }
-    if (k !== jetzt) {
-      const vor = k > jetzt;
-      laufZu(k, () => vor && sag(k === 6 ? "Fast geschafft!" : `Station ${k + 1}: ${STATIONS[k].name}`));
-      return;
-    }
-    schau();
-    if (i === 18) sag(`Halbzeit, ${S.name}!`);
+  // Zwischenstopp nach Station n (0-basiert)
+  function zwischenstopp(n) {
+    const a = S.a.slice(n * 6, n * 6 + 6), offen = a.filter((x) => x > 0).length, s = STATIONS[n];
+    const satz = offen === 0 ? "Alle Hebel sitzen. Stark." : offen <= 2 ? "Hier fehlt nur noch wenig." : "Hier verlierst du wahrscheinlich Leute.";
+    const weiter = n < 5 ? `Weiter zu Station ${n + 2}: ${STATIONS[n + 1].name}` : "Noch zwei kurze Fragen";
+    stopp.innerHTML = `<div class="karte" role="dialog" aria-modal="true" aria-labelledby="stopp-titel">
+      <img class="karte__figur" src="${BILD("jubel")}" alt="" width="456" height="480">
+      <h3 id="stopp-titel">Station ${n + 1} geschafft, ${esc(S.name)}!</h3>
+      <p>Das hast du gerade herausgefunden:</p>
+      <div class="befund"><div class="zahl"><b>${offen}/6</b><span>offen</span></div>
+        <div><b>${esc(s.name)}</b><span>${satz}</span><div class="balken">${a.map((x) => `<i class="b${x}"></i>`).join("")}</div></div></div>
+      ${offen ? `<div class="teaser"><b>Wartet in deiner Roadmap:</b> eine Lösung für jeden offenen Hebel und die Vorlage „${esc(s.vorlage[0])}“ zum Kopieren.</div>` : ""}
+      <button type="button" class="btn" id="stopp-weiter">${weiter}</button>
+      <span class="klein">${n < 5 ? `Noch ${5 - n} ${5 - n === 1 ? "Station" : "Stationen"}, etwa ${Math.max(1, 5 - n)} ${5 - n === 1 ? "Minute" : "Minuten"}` : "Dann steht deine Roadmap."}</span></div>`;
+    stopp.hidden = false; konfetti(28);
+    track("station_done", null, n + 1);
+    $("#stopp-weiter").focus({ preventScroll: true });
   }
+  stopp.addEventListener("click", (e) => { if (e.target.closest("#stopp-weiter")) stopp.hidden = true; });
 
   // Frage Wort für Wort einblenden
   function woerter() {
@@ -60,19 +60,18 @@
   }
 
   const altRender = renderQ;
-  renderQ = function () { altRender(); woerter(); zeigeWeg(S.i); };
+  renderQ = function () { altRender(); woerter(); zeige(S.i); };
 
   const altShow = show;
   show = function (id) { document.body.dataset.screen = id; altShow(id); if (id === "s-thanks") konfetti(); };
 
   const altFinish = finish;
-  finish = function () { altFinish(); konfetti(); };
+  finish = function () { stopp.hidden = true; altFinish(); konfetti(); };
 
-  $("#q-opts").addEventListener("click", (e) => { if (e.target.closest(".opt")) huepf(); }, true);
-
-  // Tasten A/B/C/D und 1–4
+  // Tasten A/B/C/D und 1–4, im Zwischenstopp Enter
   addEventListener("keydown", (e) => {
     if (document.body.dataset.screen !== "s-quiz" || e.metaKey || e.ctrlKey) return;
+    if (!stopp.hidden) { if (e.key === "Enter" || e.key === "Escape") { e.preventDefault(); stopp.hidden = true; } return; }
     const k = "abcd".indexOf(e.key.toLowerCase()) + 1 || "1234".indexOf(e.key) + 1;
     const opt = k && document.querySelectorAll("#q-opts .opt")[k - 1];
     if (opt) opt.click();
@@ -84,10 +83,10 @@
     n.classList.remove("wackeln"); void n.offsetWidth; n.classList.add("wackeln");
   });
 
-  function konfetti() {
+  function konfetti(anzahl = 70) {
     const box = document.createElement("div"); box.className = "konfetti";
     const farben = ["#0035C7", "#2371FC", "#8fb2ff", "#dfe7ff"];
-    box.innerHTML = Array.from({ length: 70 }, () =>
+    box.innerHTML = Array.from({ length: anzahl }, () =>
       `<i style="left:${Math.random() * 100}%;background:${farben[Math.floor(Math.random() * 4)]};animation-duration:${1.8 + Math.random() * 1.6}s;animation-delay:${Math.random() * .5}s;transform:rotate(${Math.random() * 180}deg)"></i>`).join("");
     document.body.appendChild(box); setTimeout(() => box.remove(), 4200);
   }
