@@ -14,7 +14,22 @@
   punkte.innerHTML = Array.from({ length: 7 }, (_, k) => `<i${k === 6 ? ' class="klein"' : ""}><b></b></i>`).join("");
 
   const sage = (text) => { sag.textContent = text; sag.classList.remove("neu"); void sag.offsetWidth; sag.classList.add("neu"); };
-  const huepf = (bild = "steht") => { img.src = BILD(bild); img.classList.remove("huepft"); void img.offsetWidth; img.classList.add("huepft"); };
+  // Reaktionen: nie zweimal dieselbe hintereinander
+  const BEWEGUNG = ["huepft", "nickt", "wackelt", "federt", "dreht", "lehnt"];
+  let letzte = "", posenTimer = 0;
+  const reagiere = (bild = "steht", wahl = BEWEGUNG) => {
+    const moeglich = wahl.filter((b) => b !== letzte), b = zufall(moeglich.length ? moeglich : wahl);
+    letzte = b; clearTimeout(posenTimer);
+    img.src = BILD(bild); img.classList.remove(...BEWEGUNG); void img.offsetWidth; img.classList.add(b);
+    if (bild !== "steht") posenTimer = setTimeout(() => (img.src = BILD("steht")), 1400);
+  };
+  // Zwischendurch schaut die Figur von selbst umher
+  setInterval(() => {
+    if (document.body.dataset.screen !== "s-quiz" || document.hidden || Date.now() - zuletztAktiv < 4000) return;
+    img.src = BILD(zufall(["steht-links", "steht-oben", "steht"]));
+  }, 3500);
+  let zuletztAktiv = Date.now();
+  img.addEventListener("animationend", (e) => { if (e.animationName !== "atmen") img.classList.remove(...BEWEGUNG); });
 
   let zuletzt = -1; const gezeigt = new Set();
   function zeige(i) {
@@ -28,7 +43,11 @@
       const a = S.a[i - 1];
       if (i % 6 === 0 && i <= 36 && !gezeigt.has(i)) { gezeigt.add(i); zwischenstopp(i / 6 - 1); }
       sage(i === 36 ? "Noch zwei kurze Fragen." : i % 6 === 0 ? `Station ${k + 1}: ${STATIONS[k].name}` : zufall(SPRUECHE[a ?? 2]));
-      huepf(a === 0 ? "steht-oben" : "steht");
+      zuletztAktiv = Date.now();
+      if (i % 6 === 0 && i <= 36) reagiere("jubel", ["huepft", "federt"]);
+      else if (a === 0) reagiere(zufall(["jubel", "steht-oben"]), ["huepft", "federt", "dreht"]);
+      else if (a === 1) reagiere(zufall(["steht", "steht-oben"]), ["nickt", "lehnt", "wackelt"]);
+      else reagiere(zufall(["steht", "steht-links"]), ["nickt", "wackelt", "lehnt"]);
     }
     zuletzt = i;
   }
