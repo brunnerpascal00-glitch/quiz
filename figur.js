@@ -38,7 +38,7 @@
     const fertig = Math.min(i, HEBEL);
     ring.style.setProperty("--p", (fertig / HEBEL) * 100);
     ring.querySelector("span").textContent = i < 36 ? `${fertig}/${HEBEL}` : "fast";
-    if (zuletzt === -1) sage(`Hi ${S.name}! Ich bin dabei.`);
+    if (zuletzt === -1) sage(`Hi ${S.name}! 6 Stationen, je 6 Fragen.`);
     else if (i > zuletzt) {
       const a = S.a[i - 1];
       if (i % 6 === 0 && i <= 36 && !gezeigt.has(i)) { gezeigt.add(i); zwischenstopp(i / 6 - 1); }
@@ -55,7 +55,7 @@
   // Zwischenstopp nach Station n (0-basiert)
   function zwischenstopp(n) {
     const a = S.a.slice(n * 6, n * 6 + 6), offen = a.filter((x) => x > 0).length, s = STATIONS[n];
-    const satz = offen === 0 ? "Alle Hebel sitzen. Stark." : offen <= 2 ? "Hier fehlt nur noch wenig." : "Hier verlierst du wahrscheinlich Leute.";
+    const satz = offen === 0 ? "Hier sitzt alles. Stark." : offen <= 2 ? "Hier fehlt nur noch wenig." : "Hier verlierst du wahrscheinlich Leute.";
     const weiter = n < 5 ? `Weiter zu Station ${n + 2}: ${STATIONS[n + 1].name}` : "Noch zwei kurze Fragen";
     stopp.innerHTML = `<div class="karte" role="dialog" aria-modal="true" aria-labelledby="stopp-titel">
       <img class="karte__figur" src="${BILD("jubel")}" alt="" width="456" height="480">
@@ -63,7 +63,7 @@
       <p>Das hast du gerade herausgefunden:</p>
       <div class="befund"><div class="zahl"><b>${offen}/6</b><span>offen</span></div>
         <div><b>${esc(s.name)}</b><span>${satz}</span><div class="balken">${a.map((x) => `<i class="b${x}"></i>`).join("")}</div></div></div>
-      ${offen ? `<div class="teaser"><b>Wartet in deiner Roadmap:</b> eine Lösung für jeden offenen Hebel und die Vorlage „${esc(s.vorlage[0])}“ zum Kopieren.</div>` : ""}
+      ${offen ? `<div class="teaser"><b>Wartet in deiner Roadmap:</b> ein Tipp für jeden offenen Punkt. Bei deinen zwei schwächsten Stationen auch die Vorlage, hier „${esc(s.vorlage[0])}“.</div>` : ""}
       <button type="button" class="btn" id="stopp-weiter">${weiter}</button>
       <span class="klein">${n < 5 ? `Noch ${5 - n} ${5 - n === 1 ? "Station" : "Stationen"}, etwa ${Math.max(1, 5 - n)} ${5 - n === 1 ? "Minute" : "Minuten"}` : "Dann steht deine Roadmap."}</span></div>`;
     stopp.hidden = false; konfetti(28);
