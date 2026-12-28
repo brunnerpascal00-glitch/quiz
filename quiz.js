@@ -173,7 +173,7 @@ $("#q-back").addEventListener("click", () => { if (S.i > 0) { S.i--; renderQ(); 
 // ---------- Auswertung (feste Regeln, keine KI) ----------
 const list = (items) => `<ul>${items.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>`;
 
-// Bewertung für Termin-Knopf und Setter: A = schon mindestens 5-mal verkauft und Start innerhalb von 3 Monaten.
+// Bewertung für den Setter (Termin-Knopf seit 2026-12-28 für alle): A = schon mindestens 5-mal verkauft und Start innerhalb von 3 Monaten.
 function score() {
   const [bought, start] = S.a.slice(-2);
   const s = (2 - Math.min(bought, 2)) * 25 + (3 - start) * 16 + Math.round(S.a.slice(0, 36).reduce((n, k) => n + k, 0) / 72 * 2) ;
@@ -285,7 +285,7 @@ $("#contact-form").addEventListener("submit", async (e) => {
   if (CFG.webhook) fetch(CFG.webhook + "?id=" + S.id, { method: "POST", keepalive: true, mode: "no-cors" }).catch(() => {});
   $("#t-name").textContent = S.name;
   const cal = $("#t-cal");
-  if (CFG.cal && SCORE.grade === "A") {
+  if (CFG.cal) {
     const u = new URL(CFG.cal);
     u.searchParams.set("name", S.name); u.searchParams.set("email", email);
     u.searchParams.set("metadata[quiz_id]", S.id); u.searchParams.set("metadata[q]", tag);
