@@ -42,7 +42,7 @@
     else if (i > zuletzt) {
       const a = S.a[i - 1];
       if (i % 6 === 0 && i <= 36 && !gezeigt.has(i)) { gezeigt.add(i); zwischenstopp(i / 6 - 1); }
-      sage(i === 36 ? "Noch zwei kurze Fragen." : i % 6 === 0 ? `Station ${k + 1}: ${STATIONS[k].name}` : zufall(SPRUECHE[a ?? 2]));
+      sage(i === 36 ? "Noch zwei kurze Fragen." : i % 6 === 0 ? `Station ${k + 1}: ${STATIONS[k].name}` : zufall(SPRUECHE[Math.min(a ?? 2, 2)]));
       zuletztAktiv = Date.now();
       if (i % 6 === 0 && i <= 36) reagiere("jubel", ["salto", "tanzt", "dreht"]);
       else if (a === 0) reagiere(zufall(["jubel", "steht-oben"]), ["salto", "dreht", "huepft", "tanzt"]);
