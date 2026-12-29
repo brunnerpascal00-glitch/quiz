@@ -9,7 +9,7 @@ const KEY = "sb_publishable_jpH6xStrLJcEPN-DVhTSXA_oiQUPgwU";
 
 const TEILE = ["Passt zu mir", "Vertrauen", "Nächster Schritt"];
 const kunden = (a) => !a.woher?.includes(5), posts = (a) => a.online === 0 || a.online === 2, werbung = (a) => a.online === 1 || a.online === 2;
-const PROFIL = ["dein Thema neben dem Namen", "eine Bio, die sagt, wem du hilfst", "Highlights zu dir und deinem Angebot", "angepinnte Beiträge, die dich vorstellen oder Ergebnisse zeigen"];
+const PROFIL = ["dein Thema neben dem Namen", "eine Bio, die sagt, wem du hilfst", "Highlights mit Kunden, Stimmen oder Ergebnissen", "angepinnte Beiträge, die dich vorstellen oder Ergebnisse zeigen"];
 
 const FRAGEN = [
   { id: "beruf", g: "Überblick", q: "Was machst du beruflich?", a: ["Coach", "Berater", "Trainer", "Makler, Finanz- oder Versicherungsberater", "Marketing oder Agentur", "Etwas anderes"] },
@@ -27,7 +27,7 @@ const FRAGEN = [
   { id: "empf", kurz: "Empfehlung", t: 0, wenn: kunden, q: "Ein Kunde empfiehlt dich einem Freund. Was sagt er über dich?", a: ["Er nennt genau das Problem, das ich löse", "Er sagt, dass ich gut bin", "Das weiß ich nicht"], p: [0, 1, 2] },
   { id: "kauft", kurz: "Dein Angebot", t: 0, q: "Was kauft ein Kunde bei dir?", a: ["Ein Programm mit festem Ziel und Ablauf", "Ein Paket mit mehreren Terminen", "Einzelne Stunden", "Bei jedem Kunden etwas anderes", "Ich habe noch kein Angebot"], p: [0, 1, 2, 2, 2] },
   { id: "erz", kurz: "Kundenerfolge zeigen", t: 1, wenn: (a) => posts(a) && kunden(a), q: "Was hält dich davon ab, von deinen Kunden und ihren Ergebnissen zu erzählen?", a: ["Das ist vertraulich", "Ich habe sie nie gefragt", "Es klingt schnell nach Angeben", "Daran habe ich noch nicht gedacht", "Nichts, das mache ich oft"], p: [2, 2, 2, 2, 0] },
-  { id: "profil", kurz: "Dein Profil", t: 1, wenn: posts, q: "Was findet man auf deinem Instagram-Profil?", multi: true, allein: 4, a: ["Mein Thema direkt neben dem Namen", "Eine Bio, die sagt, wem ich helfe", "Highlights zu mir und meinem Angebot", "Angepinnte Beiträge, die mich vorstellen oder Ergebnisse zeigen", "Nichts davon oder weiß ich nicht"], punkte: (v) => { const n = v.filter((x) => x < 4).length; return n === 4 ? 0 : n > 1 ? 1 : 2; } },
+  { id: "profil", kurz: "Dein Profil", t: 1, wenn: posts, q: "Was findet man auf deinem Instagram-Profil?", multi: true, allein: 4, a: ["Mein Thema direkt neben dem Namen", "Eine Bio, die sagt, wem ich helfe", "Highlights mit Kunden, Stimmen oder Ergebnissen", "Angepinnte Beiträge, die mich vorstellen oder Ergebnisse zeigen", "Nichts davon oder weiß ich nicht"], punkte: (v) => { const n = v.filter((x) => x < 4).length; return n === 4 ? 0 : n > 1 ? 1 : 2; } },
   { id: "nach", kurz: "Ziel deines letzten Posts", t: 2, wenn: posts, q: "Denk an deinen letzten Post: Was sollte jemand danach tun?", a: ["Mir schreiben", "Sich etwas Kostenloses holen", "Mir folgen", "Liken oder kommentieren", "Darüber habe ich nicht nachgedacht"], p: [0, 0, 1, 1, 2] },
   { id: "link", kurz: "Link in deinem Profil", t: 2, wenn: (a) => posts(a) || werbung(a), q: "Wohin kommt jemand, der auf den Link in deinem Profil tippt?", a: ["Auf meine Website", "Direkt in meinen Kalender", "Zu etwas Kostenlosem", "Auf eine Seite mit vielen Links", "Etwas anderes", "Ich habe keinen Link"], p: [1, 1, 0, 2, 1, 2] },
   { id: "vorab", kurz: "Vor dem Gespräch gibt es", t: 2, q: "Was kann jemand von dir bekommen, bevor er mit dir spricht?", a: ["Etwas Kostenloses zu genau seinem Problem", "Etwas Allgemeines wie ein PDF oder einen Newsletter", "Nichts"], p: [0, 1, 2] },
