@@ -117,12 +117,15 @@ body[data-screen="s-thanks"] .foot, body[data-screen="s-thanks"] .foot a, body[d
 .buehne .d-befund li { padding: 46px 0; border-bottom: 2px solid #dce7ff; }
 .buehne .d-befund small { color: #0035C7; font-weight: 600; font-size: 16px; }
 .buehne .d-befund h2 { margin: 6px 0 24px; max-width: 18ch; }
-.buehne .d-befund .text { font-size: 20px; color: var(--ink); max-width: 60ch; }
-.buehne .d-befund .klaeren { margin-top: 18px; max-width: 60ch; }
-.buehne .d-befund .klaeren b { color: #0035C7; }
-.buehne .deine { background: #eef3ff; border-radius: 22px; padding: 18px 22px; margin-bottom: 24px; max-width: 720px; }
-.buehne .deine p { font-size: 15.5px; margin-top: 10px; }
-.buehne .deine span { display: block; color: var(--ink); font-weight: 600; }
+.buehne .d-befund .text { font-size: 20px; line-height: 1.55; color: var(--ink); max-width: 60ch; margin-bottom: 16px; }
+.buehne .d-befund .klaeren { margin-top: 28px; padding: 20px 24px; max-width: 720px; border-radius: 22px; background: #eef3ff; color: var(--ink); }
+.buehne .d-befund .klaeren b { display: block; margin-bottom: 4px; color: #0035C7; }
+.buehne .deine { margin-bottom: 30px; max-width: 720px; }
+.buehne .deine>b { font-size: 16px; }
+.buehne .deine dl { margin: 10px 0 0; border-top: 2px solid #dce7ff; }
+.buehne .deine dl div { display: grid; grid-template-columns: 250px 1fr; gap: 20px; padding: 13px 0; border-bottom: 2px solid #dce7ff; }
+.buehne .deine dt { color: var(--ink-2); font-size: 16px; }
+.buehne .deine dd { margin: 0; font-weight: 600; font-size: 17px; line-height: 1.4; }
 .buehne .zusatz { background: var(--buehne); color: #fff; border-radius: 26px; padding: 28px 32px; margin-top: 40px; }
 .buehne .weiss .zusatz p { color: #fff; font-size: 19px; margin-top: 8px; max-width: 60ch; }
 .buehne .stimmt { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 34px; }
@@ -226,9 +229,58 @@ body[data-screen="s-thanks"] .foot, body[data-screen="s-thanks"] .foot a, body[d
   .buehne .d-befund li { padding: 28px 0; }
   .buehne .d-befund h2 { font-size: 30px; margin-bottom: 18px; }
   .buehne .d-befund .text { font-size: 18px; }
-  .buehne .deine { padding: 14px 16px; }
   .buehne .zusatz { padding: 20px; margin-top: 28px; }
   .buehne .d-weiter { padding: 32px 6px 0; }
   .buehne .d-vsl { padding: 36px 0 6px; }
   .buehne .d-vsl h2 { margin-bottom: 18px; }
+}
+@media (max-width: 800px) {
+  .buehne .in { width: calc(100% - 24px); }
+  .buehne h2 { line-height: 1.12; letter-spacing: -.03em; }
+  .buehne .d-kopf { padding: 34px 10px 30px; }
+  .buehne .d-kopf h1 { line-height: 1.04; margin-top: 26px; }
+  .buehne .d-befund { padding: 10px 22px 38px; }
+  .buehne .d-befund li { padding: 40px 0 44px; }
+  .buehne .d-befund h2 { margin: 10px 0 28px; line-height: 1.14; }
+  .buehne .d-befund .text { font-size: 18px; line-height: 1.6; margin-bottom: 18px; }
+  .buehne .d-befund .klaeren { margin-top: 26px; padding: 20px; line-height: 1.55; }
+  .buehne .deine { margin-bottom: 32px; }
+  .buehne .deine dl div { grid-template-columns: 5fr 6fr; gap: 16px; padding: 14px 0; }
+  .buehne .deine dt { font-size: 15px; line-height: 1.4; }
+  .buehne .deine dd { font-size: 16px; }
+  .buehne .zusatz { padding: 26px 22px; margin-top: 40px; }
+  .buehne .weiss .zusatz p { font-size: 18px; line-height: 1.6; margin-top: 10px; }
+  .buehne .stimmt { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin-top: 40px; }
+  .buehne .stimmt b, .buehne .stimmt p { grid-column: 1/-1; margin: 0 0 6px; }
+  .buehne .stimmt button { padding: 12px 6px; min-height: 50px; }
+  .buehne .d-vsl { padding: 64px 0 10px; }
+  .buehne .d-strasse { margin: 56px 0; padding: 44px 0 34px; }
+  .buehne .sk { padding: 0 22px; gap: 18px; }
+  .buehne .sk p { line-height: 1.6; }
+  .buehne .str { margin-top: 28px; padding: 28px 16px 44px; gap: 46px; }
+  .buehne .st { width: 80%; padding: 20px 20px 22px; }
+  .buehne .st p { margin-top: 6px; line-height: 1.5; }
+  .buehne .st b { padding-top: 14px; }
+  .buehne .ab2 { padding: 0 22px; }
+  .buehne .ab2 p { margin-bottom: 24px; }
+  .buehne .d-weiter { padding: 0 14px 8px; }
+  .buehne .d-weiter .klein { font-size: 16px; line-height: 1.55; margin-top: 18px; }
+  .buehne .d-ablauf { padding: 72px 0 12px; }
+  .buehne .d-ablauf h2 { margin: 0 10px 28px; }
+  .buehne .drei { padding: 10px 24px; border-radius: 28px; }
+  .buehne .drei li { padding: 28px 0; }
+  .buehne .drei h3 { margin: 8px 0 10px; }
+  .buehne .drei p { line-height: 1.55; }
+  .buehne .d-termin { margin: 150px 0 64px; padding: 40px 22px 26px; gap: 32px; }
+  .buehne .d-termin h2 { margin-bottom: 14px; }
+  .buehne .d-termin div>p { line-height: 1.6; }
+  .buehne .d-termin li { padding: 18px 0; }
+  .buehne .kal { margin: 0 -14px; }
+  .buehne .d-fragen { padding: 20px 8px 0; }
+  .buehne .d-fragen>h2 { margin-bottom: 34px; }
+  .buehne .chat { gap: 16px; }
+  .buehne .bu { padding: 17px 20px; line-height: 1.55; }
+  .buehne .an { margin-bottom: 26px; }
+  .buehne .go { margin-top: 32px; gap: 18px; }
+  .buehne .rt { padding-bottom: 48px; }
 }

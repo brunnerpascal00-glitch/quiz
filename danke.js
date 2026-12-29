@@ -4,14 +4,19 @@ const FRAGE_JE_TEIL = ["Merkt jemand schnell, dass du genau sein Problem löst?"
 const ZAHL_FARBE = ["#94b6ff", "#5f8fff", "#1c58e6"];
 let EMAIL = "", TELEFON = "";
 
+// Teilt längere Texte in zwei Absätze, der Wortlaut bleibt.
+function absaetze(t) {
+  const s = t.match(/.+?[.?!]“?(?=\s[A-ZÄÖÜ]|$)/g) || [t], h = Math.ceil(s.length / 2);
+  return s.length < 4 ? [t] : [s.slice(0, h), s.slice(h)].map((x) => x.join("").trim());
+}
 function zeigDanke(email, telefon) {
   EMAIL = email; TELEFON = telefon;
   $("#t-name").textContent = $("#b-name").textContent = S.name;
   $("#t-mail").textContent = email;
   $("#t-befunde").innerHTML = RESULT.liste.map((b, i) => `<li>
     <small>${b.teil ? `${b.teil}` : i ? "Dazu kommt" : "Deine Lage"}</small><h2>${esc(b.titel)}</h2>
-    ${b.antworten.length ? `<div class="deine"><b>Das hast du geantwortet</b>${b.antworten.map((x) => `<p>${esc(x.q)}<span>${esc(x.a)}</span></p>`).join("")}</div>` : ""}
-    <p class="text">${esc(b.text)}</p><p class="klaeren"><b>Das klären wir im Gespräch:</b> ${esc(b.klaeren)}</p></li>`).join("");
+    ${b.antworten.length ? `<div class="deine"><b>Deine Antworten dazu</b><dl>${b.antworten.slice(0, 3).map((x) => `<div><dt>${esc(x.kurz)}</dt><dd>${esc(x.ak)}</dd></div>`).join("")}</dl></div>` : ""}
+    ${absaetze(b.text).map((t) => `<p class="text">${esc(t)}</p>`).join("")}<p class="klaeren"><b>Das klären wir im Gespräch</b>${esc(b.klaeren)}</p></li>`).join("");
   $("#t-zusatz").hidden = !RESULT.zusatz; $("#t-zusatz p").textContent = RESULT.zusatz || "";
   $("#t-bonus").hidden = !S.a.insta;
   $("#t-pruefen").textContent = "Wir gehen deinen Weg einmal so durch, wie ihn ein Fremder sieht.";

@@ -3,49 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Reel vorbei. Und dann? | GetUScaled</title>
-  <meta name="description" content="Für Coaches, Berater und Trainer: 38 kurze Fragen, etwa 6 Minuten. Am Ende siehst du, wo du wahrscheinlich Leute zwischen Reel und Anfrage verlierst, und wie ich es lösen würde.">
+  <title>Du postest, aber Kunden kommen nur über Empfehlungen? | GetUScaled</title>
+  <meta name="description" content="Für Coaches, Berater und Trainer: etwa 3 Minuten. Danach siehst du, an welcher Stelle dir wahrscheinlich Leute verloren gehen.">
   <meta name="robots" content="noindex">
-  <link rel="stylesheet" href="quiz.css?v=7">
-  <style>
-        .plan { list-style: none; margin: 14px 0 0; padding: 0; }
-    .plan li { position: relative; padding: 0 0 18px 34px; }
-    .plan li::before { content: ""; position: absolute; left: 0; top: 4px; width: 16px; height: 16px; border-radius: 4px; background: var(--c); }
-    .plan li::after { content: ""; position: absolute; left: 7px; top: 24px; bottom: 2px; border-left: 2px dashed rgba(255,255,255,.45); }
-    .plan li:last-child { padding-bottom: 0; } .plan li:last-child::after { display: none; }
-    .plan b { display: block; } .plan span { font-size: 14px; color: rgba(255,255,255,.82); }
-    .l0 { --c: #dfe7ff; } .l1 { --c: #8fb2ff; } .l2 { --c: #2371FC; }
-    .card--blue .l0 { --c: rgba(255,255,255,.22); } .card--blue .l1 { --c: rgba(255,255,255,.6); } .card--blue .l2 { --c: #fff; }
-    .plan em { font-style: normal; font-size: 12px; font-weight: 600; margin-left: 8px; padding: 1px 7px; border-radius: 4px; background: #fff; color: var(--blue); vertical-align: 1px; }
-
-    .station { margin-top: 28px; }
-    .station h2 { font-size: 28px; }
-    .station__no { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--blue2); }
-    .station .station__no { margin: 0 0 4px; }
-    .station__idee { color: var(--ink-2); }
-    .lever { margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--line); }
-    .lever h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 4px; font-size: 18px; font-weight: 620; }
-    .lever h3::before { content: ""; width: 12px; height: 12px; border-radius: 3px; background: var(--c); flex: none; }
-    .lever .lever__you { font-size: 14px; color: var(--ink-3); margin-bottom: 8px; }
-    .lever .lever__label { margin: 14px 0 6px; font-weight: 600; font-size: 15px; color: var(--blue); }
-    .lever ul, details ul { margin: 0; padding-left: 20px; } .lever li, details li { margin: 0 0 8px; } .lever li::marker, details li::marker { color: var(--blue2); }
-    .ba { display: grid; gap: 10px; margin-top: 24px; }
-    .ba > div { padding: 14px 16px; border-radius: 12px; background: var(--tint); }
-    .ba .ba__after { background: var(--blue-soft); }
-    .ba span { display: block; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 6px; }
-    .ba p { white-space: pre-line; }
-    .tpl { margin-top: 14px; border: 1px solid var(--line-strong); border-radius: 12px; overflow: hidden; }
-    .tpl__head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 8px 8px 16px; background: var(--tint); }
-    .copy { font: inherit; font-size: 14px; font-weight: 600; min-height: 36px; padding: 0 14px; border: 0; border-radius: 8px; background: var(--blue2); color: #fff; cursor: pointer; }
-    .tpl pre { margin: 0; padding: 14px 16px; background: #fff; font: 14.5px/1.55 ui-monospace, SFMono-Regular, Menlo, monospace; white-space: pre-wrap; }
-    .station__done { margin-top: 20px !important; }
-    details { border-top: 1px solid var(--line); padding: 14px 0; } details:first-of-type { border-top: 0; }
-    summary { cursor: pointer; font-weight: 600; } summary span { font-weight: 400; color: var(--ink-3); margin-left: 10px; }
-    details ul { margin-top: 12px; }
-      .kopf__figur--ruhig { animation: jubeln 1.1s var(--spring) both .2s; }
-  </style>
+  <link rel="stylesheet" href="quiz.css?v=8">
+  <link rel="stylesheet" href="ergebnis.css?v=2">
+  <link rel="stylesheet" href="danke.css?v=8">
+  <link rel="stylesheet" href="cookie.css?v=1">
 </head>
-<body data-screen="s-start" data-webhook="https://translucent-hedgehog.pikapod.net/webhook/quiz-lead" data-cal="https://cal.com/pascal-brunner/erstgesprach">
+<body data-screen="s-start" data-webhook="https://translucent-hedgehog.pikapod.net/webhook/quiz-lead" data-cookies="aus" data-video="" data-cal="https://cal.com/pascal-brunner/erstgesprach">
   <header class="top">
     <img class="top__logo" src="assets/getuscaled-logo.png?v=2" alt="GetUScaled" width="562" height="85">
   </header>
@@ -55,20 +21,20 @@
       <div class="stage">
         <img class="stage__logo" src="assets/getuscaled-logo.png?v=2" alt="GetUScaled" width="562" height="85">
         <img class="stage__foto" src="assets/pascal-blau-cutout-fade.webp" alt="Pascal Brunner">
-        <h1>Reel vorbei. <span>Und dann?</span></h1>
+        <h1>Mal voll, <span>mal leer?</span></h1>
         <small>Für Coaches, Berater und Trainer</small>
       </div>
       <div class="side">
-        <p class="eyebrow">Der Roadmap-Test</p>
-        <h2>Wo verlierst du Leute zwischen Reel und Anfrage?</h2>
-        <p class="lead">Mal voll, mal leer? Empfehlungen kannst du nicht steuern, den Weg vom Reel zur Anfrage schon. Rate nicht. Teste es: 38 kurze Fragen, etwa 6 Minuten. Dann siehst du, wo du wahrscheinlich Leute verlierst und wie ich es lösen würde.</p>
+        <p class="eyebrow">Der 3-Minuten-Test</p>
+        <h2>Du postest. Warum kommen neue Kunden trotzdem fast nur über Empfehlungen?</h2>
+        <p class="lead">Wer empfohlen wird, bringt Vertrauen schon mit. Wer dich online zum ersten Mal sieht, noch nicht. In 3 Minuten siehst du, an welcher Stelle dir potenzielle Kunden verloren gehen.</p>
         <form id="start-form" novalidate>
           <label for="name">Wie heißt du?</label>
           <input id="name" name="name" autocomplete="given-name" placeholder="Dein Vorname" maxlength="60" required>
           <button class="btn" type="submit">Test starten</button>
-          <p class="fine">Für alle, die schon Reels posten. Kein Konto, keine E-Mail nötig. <a href="datenschutz.html">Datenschutz</a></p>
+          <p class="fine">Aus dem Bauch zu beantworten, du musst nichts nachsehen. <a href="datenschutz.html">Datenschutz</a></p>
         </form>
-        <ul class="vorteile"><li>6 Stationen vom Reel bis zur Anfrage</li><li>Sofort deine persönliche Roadmap</li><li>Mit Vorlagen zum Kopieren</li></ul>
+        <ul class="vorteile"><li>Eine Auswertung aus deinen eigenen Antworten</li><li>Als Bonus schaue ich mir dein Profil an</li><li>Kostenlos</li></ul>
       </div>
     </section>
 
@@ -86,7 +52,7 @@
         <div class="reakt" aria-hidden="true">
           <img id="figur" src="assets/figur/steht.webp" alt="" width="456" height="480">
           <div class="sag" id="sag"></div>
-          <div class="ring" id="ring"><span>0/36</span></div>
+          <div class="ring" id="ring"><span>0%</span></div>
         </div>
         <p class="hint"></p>
         <div id="q-opts" class="opts" role="radiogroup"></div>
@@ -96,71 +62,133 @@
 
     <div class="stopp" id="stopp" hidden></div>
 
-    <section class="screen inhalt" id="s-result" hidden>
-      <div class="kopf">
-        <div><p class="eyebrow">Deine Roadmap</p>
-        <h1><span id="r-name"></span>, <span id="r-title"></span></h1></div>
-        <img class="kopf__figur" src="assets/figur/jubel.webp" alt="" width="456" height="480">
-      </div>
-      <p class="lead" id="r-lead"></p>
+    <section class="screen" id="s-result" hidden>
+      <div class="in">
+        <div class="oben">
+          <img class="logo" src="assets/getuscaled-logo.png?v=2" alt="GetUScaled" width="562" height="85">
+          <h1><span id="r-name"></span>, <span id="r-title"></span></h1>
+          <p id="r-lead"></p>
+          <img class="gross" id="r-figur" src="assets/figur/steht-links.webp" alt="" width="456" height="480">
+        </div>
 
-      <div class="card card--blue">
-        <h2>Vom Reel zur Anfrage</h2>
-        <ol class="plan" id="r-plan"></ol>
-      </div>
-
-      <div id="r-focus"></div>
-
-      <div class="card" id="r-rest">
-        <h2>Deine anderen Baustellen</h2>
-        <div id="r-rest-list"></div>
-      </div>
-
-      <div class="card card--quiet">
-        <h2>Roadmap behalten?</h2>
-        <p>Ich schick sie dir per E-Mail.</p>
-        <button class="btn" type="button" id="to-contact">Roadmap zuschicken</button>
+        <div class="pfad">
+          <ul class="teile" id="r-teile"></ul>
+          <div class="en">
+            <div>
+              <h2>Wohin darf ich deine ganze Auswertung schicken?</h2>
+              <p>Du siehst sie sofort hier und bekommst sie per Mail. Danach rufe ich dich kurz an und sage dir, wo ich an deiner Stelle anfangen würde.</p>
+            </div>
+            <form id="contact-form" novalidate>
+              <label for="email">E-Mail</label>
+              <input id="email" name="email" type="email" autocomplete="email" maxlength="200" placeholder="deine@mail.de">
+              <label for="phone">Telefon</label>
+              <div class="tel"><select name="land" aria-label="Land"><option value="+49">DE +49</option><option value="+43">AT +43</option><option value="+41">CH +41</option><option value="+357">CY +357</option><option value="">Andere</option></select><input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="30" placeholder="0151 23456789"></div>
+              <label class="check"><input type="checkbox" name="call_ok"> <span>Ja, Pascal darf mich zu meiner Auswertung und einem kostenlosen Erstgespräch anrufen. Das kann ich jederzeit widerrufen.</span></label>
+              <p class="error" id="c-error" role="alert" hidden></p>
+              <button class="btn" type="submit">Auswertung ansehen</button>
+              <p class="fine">Was mit deinen Daten passiert, steht im <a href="datenschutz.html">Datenschutz</a>.</p>
+            </form>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="screen inhalt" id="s-contact" hidden>
-      <div class="kopf">
-        <div><p class="eyebrow">Fast geschafft</p>
-        <h1>Wohin soll deine Roadmap, <span id="c-name"></span>?</h1></div>
-        <img class="kopf__figur kopf__figur--ruhig" src="assets/figur/steht-oben.webp" alt="" width="456" height="480">
+    <!-- Danke-Seite nach dem E-Mail-Eintrag. Ziel: Erstgespräch. Der Kalender von Cal.com lädt erst nach einem Tipp. -->
+    <section class="screen buehne" id="s-thanks" hidden>
+      <div class="in">
+        <img class="logo" src="assets/getuscaled-logo.png?v=2" alt="GetUScaled" width="562" height="85">
+        <div class="d-kopf">
+          <p class="status"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg><span>Geht auch an <span id="t-mail"></span>. Nichts da? Dann schau bitte kurz im Spam-Ordner nach.</span></p>
+          <h1><span id="t-name"></span>, hier ist deine Auswertung.</h1>
+        </div>
+        <div class="d-befund weiss">
+          <ol id="t-befunde"></ol>
+          <div class="zusatz" id="t-zusatz" hidden><b>Mir ist noch etwas aufgefallen</b><p></p></div>
+          <div class="stimmt" id="t-stimmt"><b>Trifft das auf dich zu?</b><button type="button" data-w="ja">Ja</button><button type="button" data-w="teilweise">Teilweise</button><button type="button" data-w="nein">Nein</button></div>
+        </div>
+        <!-- Video: nur sichtbar, wenn in body data-video ein Dateiname steht. Vorschau lokal mit ?video -->
+        <div class="d-vsl" id="t-video" hidden><h2>Noch kurz von mir</h2><div class="vsl"><div class="bild"></div></div></div>
+
+        <div class="d-strasse weiss">
+          <div class="sk"><h2 id="t-weg"></h2><p id="t-strasse"></p></div>
+          <div class="str" id="strasse">
+            <svg class="schatten" aria-hidden="true"><path class="band"/></svg>
+            <svg class="weg" aria-hidden="true"><defs><linearGradient id="blau" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1240" y2="200"><stop stop-color="#2f7bff"/><stop offset=".55" stop-color="#0f4de2"/><stop offset="1" stop-color="#0035C7"/></linearGradient><radialGradient id="licht" cx=".5" cy=".5" r=".5" fx=".12" fy=".5"><stop stop-color="#fff" stop-opacity=".85"/><stop offset=".5" stop-color="#dce7ff" stop-opacity=".34"/><stop offset="1" stop-color="#dce7ff" stop-opacity="0"/></radialGradient><linearGradient id="lack" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#39425c"/><stop offset=".3" stop-color="#141a2b"/><stop offset=".72" stop-color="#0b1020"/><stop offset="1" stop-color="#2a3249"/></linearGradient><linearGradient id="glas" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f4f8ff"/><stop offset="1" stop-color="#8fb4ff"/></linearGradient><radialGradient id="unten"><stop stop-color="#001a66" stop-opacity=".65"/><stop offset="1" stop-color="#001a66" stop-opacity="0"/></radialGradient></defs><path class="band"/><g class="auto"><ellipse cx="-2" cy="3" rx="42" ry="22" fill="url(#unten)"/><ellipse cx="78" cy="-7" rx="62" ry="19" transform="rotate(-5 30 -9)" fill="url(#licht)"/><ellipse cx="78" cy="7" rx="62" ry="19" transform="rotate(5 30 9)" fill="url(#licht)"/>
+<rect x="-22" y="-17.5" width="13" height="35" rx="3" fill="#05070f"/><rect x="11" y="-17.5" width="13" height="35" rx="3" fill="#05070f"/>
+<path d="M6,-15 l5,-5 h4 l-2,5 Z M6,15 l5,5 h4 l-2,-5 Z" fill="#141a2b"/>
+<path d="M-31,-11 Q-31,-15.5 -25,-16 L18,-16 Q32,-15 34.500,-8 Q36,0 34.500,8 Q32,15 18,16 L-25,16 Q-31,15.500 -31,11 Q-33,0 -31,-11 Z" fill="url(#lack)" stroke="#4a567a" stroke-width=".7"/>
+<path d="M7,-11.500 Q16,-10 17,-8.500 Q19.500,0 17,8.500 Q16,10 7,11.500 Q10,0 7,-11.500 Z" fill="url(#glas)"/><path d="M-17,-11 Q-24,-9.500 -24.500,-8 Q-26,0 -24.500,8 Q-24,9.500 -17,11 Q-19.500,0 -17,-11 Z" fill="#7f9fe8"/>
+<path d="M-14,-12.800 L4,-13 L2,-11.300 L-13,-11.200 Z M-14,12.800 L4,13 L2,11.300 L-13,11.200 Z" fill="#8fb0f5"/><path d="M-13,-7.500 Q-5,-9 4,-8" stroke="#6c7aa3" stroke-width="1.100" fill="none" stroke-linecap="round" opacity=".8"/>
+<path d="M20,-9.500 Q27,-8.500 31,-6.500 M20,9.500 Q27,8.500 31,6.500" stroke="#3a4564" stroke-width=".9" fill="none"/>
+<path d="M27,-13 Q32.500,-11.500 33.800,-7.500 L30.500,-8 Q29.500,-11 27,-13 Z M27,13 Q32.500,11.500 33.800,7.500 L30.500,8 Q29.500,11 27,13 Z" fill="#fff"/><path d="M-31.300,-11 v5 M-31.300,11 v-5" stroke="#9dbcff" stroke-width="2" stroke-linecap="round"/></g></svg>
+          </div>
+          <div class="ab2"><p id="t-anfang"></p><a class="btn" href="#termin" data-termin>Termin aussuchen</a></div>
+        </div>
+
+        <div class="d-weiter"><p id="t-bonus" hidden>Dein Bonus kommt extra: Ich schaue mir dein Profil an und melde mich per DM.</p><p class="klein">30 Minuten per Video, kostenlos. Suchst du dir keinen Termin aus, rufe ich dich kurz an.</p></div>
+
+        <div class="d-ablauf">
+          <h2>So laufen die 30 Minuten</h2>
+          <ol class="drei">
+            <li><small>Minute 0 bis 5</small><h3>Du erzählst.</h3><p>Was machst du, für wen, und was soll sich ändern?</p></li>
+            <li><small>Minute 5 bis 20</small><h3>Wir schauen drauf.</h3><p id="t-pruefen"></p></li>
+            <li><small>Minute 20 bis 30</small><h3>Du schreibst mit.</h3><p>Drei Schritte für die nächsten 14 Tage, mit dem, was du schon hast.</p></li>
+          </ol>
+        </div>
+
+        <div class="d-termin weiss" id="termin">
+          <img class="maennchen m-termin" src="assets/figur/steht-links.webp" alt="" width="456" height="480">
+          <div><h2>Such dir 30 Minuten aus.</h2><p>Du gehst mit drei Schritten für die nächsten 14 Tage raus. Die kannst du auch ganz allein umsetzen.</p></div>
+          <ol><li><b>1</b>Du nimmst einen Termin.</li><li><b>2</b>Die Bestätigung kommt per Mail, mit dem Link zum Gespräch.</li><li><b>3</b>Vorbereiten musst du nichts.</li></ol>
+          <div class="kal" id="kal">
+            <div class="vor" id="kal-vor"><button class="btn" type="button" data-termin>Freie Termine zeigen</button><p>Der Kalender kommt von Cal.com und lädt erst, wenn du tippst.</p></div>
+          </div>
+        </div>
+
+        <div class="d-fragen">
+          <h2>Frag mich ruhig.</h2>
+          <img class="pascal" src="assets/pascal-blau-cutout-fade.webp" alt="Pascal Brunner" width="1254" height="1254">
+          <div class="rt">
+            <div class="chat">
+            <p class="bu fr">Verkaufst du mir dann was?</p>
+            <p class="bu an">Wenn ich dir helfen kann, sag ich dir am Ende, wie das aussehen würde und was es kostet. Wenn nicht, sag ich dir das auch. Entscheiden musst du im Gespräch nichts.</p>
+            <p class="bu fr">Warum ist das kostenlos?</p>
+            <p class="bu an">Weil ich so sehe, ob ich dir helfen kann. Klar hoffe ich, dass du danach mit mir weitermachen willst. Die drei Schritte behältst du trotzdem.</p>
+            <p class="bu fr">Mit wem spreche ich?</p>
+            <p class="bu an">Mit mir, Pascal. Ich hab mit Videoschnitt angefangen und lange für andere Aufrufe gejagt. Heute bau ich den Weg, der danach kommt.</p>
+            <p class="bu fr">Wann lohnt es sich nicht?</p>
+            <p class="bu an">Wenn dir deine Empfehlungen reichen. Dann lass alles, wie es ist.</p>
+            </div>
+            <div class="go"><a class="btn btn--light" href="#termin" data-termin>Termin aussuchen<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><p class="klein">Noch Fragen? Antworte einfach auf die Mail mit deiner Auswertung. Ich lese jede selbst.</p></div>
+          </div>
+        </div>
       </div>
-      <form id="contact-form" class="card" novalidate style="margin-top:24px">
-        <label for="email">E-Mail</label>
-        <input id="email" name="email" type="email" autocomplete="email" maxlength="200">
-        <label for="instagram">Dein Instagram-Name <span class="opt-label">(freiwillig)</span></label>
-        <input id="instagram" name="instagram" autocomplete="off" placeholder="@deinname" maxlength="80">
-        <label for="phone">Telefon <span class="opt-label">(freiwillig)</span></label>
-        <input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="40">
-        <label class="check"><input type="checkbox" name="call_ok"> <span>Du darfst mich anrufen, um die Roadmap mit mir durchzugehen.</span></label>
-        <label class="check"><input type="checkbox" name="mails"> <span>Schick mir auch zwei Mails: Eine zeigt, wie dieser Test gebaut ist, eine ist die Einladung zum Gespräch. Abbestellen geht jederzeit.</span></label>
-        <p class="error" id="c-error" hidden></p>
-        <button class="btn" type="submit">Roadmap anfordern</button>
-        <p class="fine">Deine E-Mail nutze ich, um dir die Roadmap zu schicken. <a href="datenschutz.html">Datenschutz</a></p>
-      </form>
     </section>
 
-    <section class="screen inhalt" id="s-thanks" hidden>
-      <div class="kopf">
-        <div><p class="eyebrow">Erledigt</p>
-        <h1>Danke, <span id="t-name"></span>.</h1></div>
-        <img class="kopf__figur" src="assets/figur/jubel.webp" alt="" width="456" height="480">
-      </div>
-      <p class="lead">Deine Roadmap kommt per E-Mail. Schau auch im Spam-Ordner nach, falls sie nicht in ein paar Minuten da ist.</p>
-      <div class="card card--blue" id="t-cal" hidden>
-        <h2>Sollen wir sie zusammen durchgehen?</h2>
-        <p>Im Roadmap-Gespräch schau ich von außen drauf: 30 Minuten per Video, kostenlos. Du nimmst drei Schritte für die nächsten 14 Tage mit, auch wenn wir danach nicht zusammenarbeiten.</p>
-        <a class="btn btn--light" href="https://cal.com/pascal-brunner/erstgesprach" target="_blank" rel="noopener">Roadmap-Gespräch buchen</a>
+    <!-- Nach der Buchung: erscheint, sobald der eingebettete Kalender die Buchung meldet. -->
+    <section class="screen buehne" id="s-termin" hidden>
+      <div class="in">
+        <img class="logo" src="assets/getuscaled-logo.png?v=2" alt="GetUScaled" width="562" height="85">
+        <div class="leiste"><p class="status"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg><span>Dein Termin steht<span id="b-wann"></span></span></p><button class="btn btn--light" type="button" id="b-ics">In meinen Kalender</button></div>
+        <div class="kopf"><div><h1><span id="b-name"></span>, was bremst dich gerade am meisten?</h1><p class="lead">Schreib mir einen Satz, dann fangen wir genau da an.</p></div><img class="pascal" src="assets/pascal-blau-cutout-fade.webp" alt="Pascal Brunner" width="1254" height="1254"></div>
+        <form class="weiss box" id="satz-form" novalidate>
+          <label class="sr" for="satz">Dein Satz</label>
+          <textarea id="satz" maxlength="600" placeholder="Zum Beispiel: Ich poste, aber es schreibt keiner."></textarea>
+          <div class="u"><p id="satz-info">Öffnet dein Mailprogramm und geht direkt an mich. Du kannst das auch auslassen.</p><button class="btn" type="submit">Satz an Pascal schicken</button></div>
+        </form>
+        <div class="d-dinge">
+          <div><h2>Drei Dinge, die uns Zeit sparen</h2><p>Dauert etwa zehn Minuten. Nicht geschafft? Dann komm trotzdem, wir kriegen das auch so hin.</p><p class="klein">Den Link zum Gespräch findest du in der Bestätigung in deinem Postfach. Kommt dir was dazwischen? Über den Link in der Bestätigung kannst du den Termin verschieben. Eine Erklärung brauch ich nicht.</p></div>
+          <div class="mit-m"><img class="maennchen m-liste" src="assets/figur/steht.webp" alt="" width="456" height="480"><ol><li><b>1</b><div><h3>Lies deine Auswertung noch mal.</h3><p>Welche Stelle hat dich beim Lesen am meisten überrascht?</p></div></li><li><b>2</b><div><h3>Denk an deine letzten drei Kunden.</h3><p>Woher kamen sie, und was haben sie gekauft?</p></div></li><li><b>3</b><div><h3>Such ein Reel raus.</h3><p>Eins, das gut lief, egal ob danach eine Anfrage kam.</p></div></li></ol></div>
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="foot"><span>© 2026 GetUScaled</span><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></footer>
-  <script src="quiz.js?v=7"></script>
-  <script src="figur.js?v=6"></script>
+  <script src="befunde.js?v=2"></script>
+  <script src="quiz.js?v=12"></script>
+  <script src="danke.js?v=5"></script>
+  <script src="cookie.js?v=1"></script>
+  <script src="figur.js?v=8"></script>
 </body>
 </html>
