@@ -252,6 +252,7 @@ $("#contact-form").addEventListener("submit", async (e) => {
     err.textContent = "Das hat nicht geklappt. Versuch es bitte gleich noch einmal."; err.hidden = false; return;
   }
   track("contact");
+  if (RESULT.meta && !tag.startsWith("test")) dispatchEvent(new CustomEvent("quiz-lead", { detail: S.id })); // für das Meta-Pixel, siehe cookie.js
   // n8n holt den Lead selbst aus Supabase (claim_lead), hier geht nur die Kennung raus.
   if (CFG.webhook && !LOKAL) fetch(CFG.webhook + "?id=" + S.id, { method: "POST", keepalive: true, mode: "no-cors" }).catch(() => {});
   zeigDanke(email, phone);
