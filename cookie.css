@@ -1,18 +1,27 @@
-/* Cookie-Banner mit Figur */
-.cookies { position: fixed; z-index: 60; right: 24px; bottom: 24px; width: 468px; padding: 28px 28px 22px; border-radius: 30px; background: #fff; color: var(--ink); box-shadow: 0 30px 80px -20px rgba(0,20,90,.55), 0 0 0 1px rgba(0,53,199,.08); }
-.cookies img { position: absolute; right: 30px; bottom: calc(100% - 5px); width: 112px; height: auto; pointer-events: none; }
-.cookies h2 { margin: 0 0 8px; font-size: 27px; line-height: 1.08; letter-spacing: -.035em; font-weight: 700; }
-.cookies p { margin: 0; font-size: 16px; line-height: 1.5; color: var(--ink-2); }
-.cookies div { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; }
-.cookies .btn { min-height: 52px; margin: 0; padding: 0 10px; font-size: 16.5px; box-shadow: none; }
-.cookies a { display: inline-block; margin-top: 14px; font-size: 14.5px; color: var(--blue); }
-/* Handy: oben statt unten, damit Namensfeld und Startknopf frei bleiben */
-@media (max-width: 800px) {
-  .cookies { left: 10px; right: 10px; top: 10px; bottom: auto; width: auto; padding: 16px 16px 12px; border-radius: 22px; }
-  .cookies img { display: none; }
-  .cookies h2 { font-size: 20px; margin-bottom: 4px; }
-  .cookies p { font-size: 14.5px; line-height: 1.42; }
-  .cookies div { margin-top: 12px; }
-  .cookies .btn { min-height: 46px; font-size: 15.5px; }
-  .cookies a { margin-top: 8px; font-size: 13.5px; }
+/* Cookie-Banner: blaue Leiste am unteren Rand, beide Knöpfe gleich stark */
+.cookies { position: fixed; z-index: 60; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: auto 1fr 340px; gap: 56px; align-items: center; padding: 26px 56px; background: var(--blue); color: #fff; border-top: 1px solid rgba(255,255,255,.28); box-shadow: 0 -20px 60px -20px rgba(0,16,80,.45); }
+.cookies img { display: block; height: 26px; width: auto; }
+.cookies h2 { margin: 0 0 4px; font-size: 18px; line-height: 1.2; letter-spacing: -.02em; font-weight: 650; }
+.cookies p { margin: 0; max-width: 620px; font-size: 15px; line-height: 1.5; color: rgba(255,255,255,.86); }
+.cookies__wahl { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.cookies .btn { min-height: 50px; margin: 0; padding: 0 16px; border-radius: 12px; font-size: 16px; background: #fff; color: var(--blue); box-shadow: none; }
+.cookies .btn:hover { background: #e6eeff; }
+.cookies :focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.cookies nav { grid-column: 1 / -1; display: flex; justify-content: center; gap: 18px; margin-top: 2px; font-size: 13.5px; }
+.cookies nav a { color: rgba(255,255,255,.86); }
+/* Solange die Leiste offen ist, rücken Titel, Foto und Formular darüber */
+.stage, .side, .stage__foto { transition: padding-bottom .6s var(--ease), bottom .6s var(--ease), height .6s var(--ease); }
+@media (min-width: 761px) {
+  body:has(.cookies:not([hidden])) { --leiste: 146px; }
+  body:has(.cookies:not([hidden])) .stage { position: sticky; top: 0; height: 100dvh; align-self: start; padding-bottom: calc(var(--leiste) + 30px); }
+  body:has(.cookies:not([hidden])) .stage__foto { bottom: var(--leiste); height: calc(88% - var(--leiste)); }
+  body:has(.cookies:not([hidden])) .side { padding-bottom: calc(var(--leiste) + 30px); }
 }
+@media (min-width: 761px) and (max-width: 1000px) { body:has(.cookies:not([hidden])) { --leiste: 240px; } }
+@media (max-width: 1000px) {
+  .cookies { display: block; padding: 20px 20px calc(16px + env(safe-area-inset-bottom)); border-radius: 22px 22px 0 0; border: 0; }
+  .cookies img { height: 20px; margin-bottom: 16px; }
+  .cookies p { max-width: none; font-size: 14.5px; }
+  .cookies__wahl { margin-top: 16px; }
+}
+@media (max-width: 760px) { body:has(.cookies:not([hidden])) { padding-bottom: 290px; } }

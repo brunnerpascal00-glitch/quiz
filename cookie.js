@@ -23,11 +23,11 @@
 
   const banner = document.createElement("section");
   banner.className = "cookies"; banner.hidden = true; banner.setAttribute("aria-label", "Cookies");
-  banner.innerHTML = `<img src="assets/figur/steht-links.webp" alt="" width="456" height="480">
-    <h2>Darf ich mitzählen?</h2>
-    <p>Ich würde gern sehen, welche Anzeige dich hergebracht hat. Dafür brauch ich dein Okay für Cookies von Meta. Der Test läuft auch ohne.</p>
-    <div><button type="button" class="btn" data-wahl="ja">Ja, zähl mit</button><button type="button" class="btn" data-wahl="nein">Nein, lieber nicht</button></div>
-    <a href="datenschutz.html">Was genau gespeichert wird</a>`;
+  banner.innerHTML = `<img src="assets/getuscaled-logo-weiss.webp" alt="GetUScaled" width="562" height="85">
+    <div class="cookies__text"><h2>Cookies auf dieser Seite</h2>
+    <p>Mit deinem Okay lade ich das Meta-Pixel. So sehe ich, welche Anzeige dich hergebracht hat, und richte meine Werbung danach aus. Der Test läuft auch ohne.</p></div>
+    <div class="cookies__wahl"><button type="button" class="btn" data-wahl="nein">Ablehnen</button><button type="button" class="btn" data-wahl="ja">Akzeptieren</button>
+    <nav><a href="datenschutz.html">Datenschutz</a><a href="impressum.html">Impressum</a></nav></div>`;
   document.body.append(banner);
   banner.addEventListener("click", (e) => {
     const wahl = e.target.dataset.wahl; if (!wahl) return;
