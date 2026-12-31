@@ -3,9 +3,9 @@
 html.intro-an, html.intro-an body { overflow: hidden; }
 html.intro-an:not(.intro-auf) body { background: var(--blue); }
 html.intro-an .intro { display: grid; place-items: center; position: fixed; inset: 0; z-index: 100; }
-.intro__blau { position: absolute; inset: 0; background: var(--buehne); }
-.intro__logo { position: relative; width: min(76vw, 620px); aspect-ratio: 562 / 85; transform-origin: 0 0; }
-.intro__logo i { position: absolute; inset: 0; opacity: 0; background: url("assets/getuscaled-logo-weiss.webp") 0 0 / 100% 100% no-repeat; }
+.intro__blau { position: absolute; inset: 0; background: var(--buehne); will-change: transform, opacity; }
+.intro__logo { position: relative; width: min(76vw, 620px); aspect-ratio: 562 / 85; transform-origin: 0 0; will-change: transform; }
+.intro__logo i { position: absolute; inset: 0; opacity: 0; background: url("assets/getuscaled-logo-weiss.webp") 0 0 / 100% 100% no-repeat; will-change: transform, opacity; }
 /* Die Startseite wartet, bis das Logo losfährt */
 html.intro-an .stage > *, html.intro-an .side > * { animation-play-state: paused; }
 html.intro-an.intro-ab .stage > *, html.intro-an.intro-ab .side > * { animation-play-state: running; }
